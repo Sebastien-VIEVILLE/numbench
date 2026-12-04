@@ -1,0 +1,19 @@
+# Règles du projet numbench
+- Python ≥ 3.11, NumPy, SciPy (sparse, linalg), SymPy (MMS), matplotlib, PyVista (3D), PyTorch (SciML, extra [sciml]), pytest, ruff.
+- Aucune bibliothèque EF/VF toute faite (FEniCS, scikit-fem, Firedrake, Clawpack…). gmsh (API Python) + meshio = seule aide pour la géométrie. Les solveurs linéaires de SciPy servent de référence ; CG et multigrille du projet sont codés à la main.
+- SciML : PyTorch seul. PINN et couche spectrale du FNO codés à la main (pas de DeepXDE, neuraloperator, PhysicsNeMo…). Graines fixées partout.
+- Cases ✍️ de PLAN.md : ne JAMAIS écrire l'implémentation. Écrire les tests, donner des indices, relire.
+- Écrire le code pour une dimension d quelconque quand c'est naturel (grilles cartésiennes, éléments simplexes).
+- Interface commune dans numbench/core/. Chaque solveur calcule ses erreurs avec sa propre quadrature (Solution.error) ; Solution.evaluate sert aux figures.
+- Toute méthode a un test de convergence par solution manufacturée : ordre observé à ±0.15 de l'ordre théorique.
+- Non-régression : tests et références d'une case validée sont figés. Ne jamais les modifier pour faire passer du code ; corriger le code. Si un changement de test semble justifié, me le demander.
+- Une case n'est cochée que si la suite complète `pytest` est verte.
+- Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
+- Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
+- Les cases 🧠 et ✍️ sont cochées par moi ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
+
+## Environnement (Windows)
+- Python n'est pas dans le PATH : utiliser l'environnement virtuel du projet, `.venv\Scripts\python.exe` (créé à partir d'Anaconda, Python 3.12).
+- Installation : `.venv\Scripts\python -m pip install -e ".[dev]"` (ajouter `sciml` pour PyTorch).
+- Tests : `.venv\Scripts\python -m pytest` ; lint : `.venv\Scripts\python -m ruff check .` et `.venv\Scripts\python -m ruff format --check .`
+- Tests nommés `tests/test_X_Y_<nom>.py` (X.Y = numéro de case de PLAN.md).
