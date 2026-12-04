@@ -166,12 +166,12 @@ numbench/
   - [x] git, arborescence, `pyproject.toml` (`pip install -e .` et extra `[sciml]`), pytest, ruff, `.gitignore`, `CLAUDE.md`
   - [x] CI GitHub Actions : ruff + pytest à chaque push, badge dans le README
   - ✅ `pytest` passe (0 test, 0 erreur) ; CI verte
-- [ ] **0.2 Interface commune** 🤖 (½ j)
-  - [ ] `Problem` : domaine, `a(x, t)` (fonction), `nu`, `f(x, t)`, `u0`, conditions aux limites, `T`, `u_exact` facultative
-  - [ ] `Solver.solve(problem, resolution, dt=None) -> Solution`
-  - [ ] `Solution` : nb de ddl, valeurs, temps CPU, `evaluate(x)` (figures), `error(u_exact, norm)` (quadrature propre à la méthode)
+- [x] **0.2 Interface commune** 🤖 (½ j)
+  - [x] `Problem` : domaine, `a(x, t)` (fonction), `nu`, `f(x, t)`, `u0`, conditions aux limites, `T`, `u_exact` facultative
+  - [x] `Solver.solve(problem, resolution, dt=None) -> Solution`
+  - [x] `Solution` : nb de ddl, valeurs, temps CPU, `evaluate(x)` (figures), `error(u_exact, norm)` (quadrature propre à la méthode)
   - ✅ un `DummySolver` qui renvoie la solution exacte donne une erreur nulle
-  - [ ] 🔒 non-régression
+  - [x] 🔒 non-régression
 - [ ] **0.3 Normes et études de convergence** (½ j)
   - [ ] 🧠 normes L², L∞, semi-norme H¹ pour nœuds / cellules / éléments ; pourquoi pondérer par $h^d$ ; pourquoi une norme aux nœuds est trompeuse pour les EF (superconvergence nodale)
   - [ ] 🤖 `core/convergence.py` : tableau (h, ddl, erreurs, temps), ordre observé (régression log-log + raffinements successifs), export CSV, tracé log-log avec pente de référence
