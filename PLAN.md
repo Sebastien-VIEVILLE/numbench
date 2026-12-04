@@ -161,10 +161,10 @@ numbench/
 
 ## Phase 0 — Infrastructure, tests, outillage Claude Code (4 j)
 
-- [ ] **0.1 Squelette du dépôt** 🤖 (½ j)
+- [x] **0.1 Squelette du dépôt** 🤖 (½ j)
   - [x] Dépôt **hors de OneDrive** (la synchro gêne git et les environnements virtuels), ex. `C:\dev\numbench` ; y déplacer PLAN.md
   - [x] git, arborescence, `pyproject.toml` (`pip install -e .` et extra `[sciml]`), pytest, ruff, `.gitignore`, `CLAUDE.md`
-  - [ ] CI GitHub Actions : ruff + pytest à chaque push, badge dans le README
+  - [x] CI GitHub Actions : ruff + pytest à chaque push, badge dans le README
   - ✅ `pytest` passe (0 test, 0 erreur) ; CI verte
 - [ ] **0.2 Interface commune** 🤖 (½ j)
   - [ ] `Problem` : domaine, `a(x, t)` (fonction), `nu`, `f(x, t)`, `u0`, conditions aux limites, `T`, `u_exact` facultative
