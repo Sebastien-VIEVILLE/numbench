@@ -7,6 +7,8 @@
 - Interface commune dans numbench/core/. Chaque solveur calcule ses erreurs avec sa propre quadrature (Solution.error) ; Solution.evaluate sert aux figures.
 - Toute méthode a un test de convergence par solution manufacturée : ordre observé à ±0.15 de l'ordre théorique.
 - Non-régression : tests et références d'une case validée sont figés. Ne jamais les modifier pour faire passer du code ; corriger le code. Si un changement de test semble justifié, me le demander.
+- Références (tests/reference/) : rtol 1e−6 par défaut (calculs directs ; CI Linux et poste Windows ont des BLAS différents) ; solveur itératif : rtol = max(1e−6, 100 × tolérance d'arrêt), nombres d'itérations à ±1 ; SciML : tolérance large. Jamais de temps CPU, de nombre de threads ni de valeur dépendante de la machine dans une référence (les temps vont dans results/).
+- Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 - Une case n'est cochée que si la suite complète `pytest` est verte.
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.

@@ -4,7 +4,7 @@
 
 **Double cible :** sortir avec les compétences attendues en **industrie de la simulation** (solveurs creux, maillages, vérification, CI, performance, modèles de substitution) **et** en **thèse** (dérivations, analyse de stabilité et de convergence, rédaction).
 
-**Durée :** tronc commun ≈ 38 jours de travail (8 semaines intensives, 2 j de marge). Les bonus seulement si j'ai de l'avance.
+**Durée :** tronc commun ≈ 40 jours de travail effectifs. Je travaille à côté de l'alternance et des cours, donc le calendrier se compte en jours de travail, pas en semaines. Je note dans `notes/journal.md` le temps passé à chaque session. Les bonus seulement si j'ai de l'avance.
 
 **Légende**
 - 🧠 Maths à la main dans `notes/`, **avant** tout code
@@ -12,7 +12,7 @@
 - 🤖 Code écrit **par Claude** (je relis)
 - ✅ Critère d'acceptation (test pytest)
 - 🔒 Non-régression : critères figés en tests permanents + référence enregistrée + suite complète verte
-- 🚀 Publication (tag git + README + visuel + post)
+- 🚀 Publication (tag git + README + page du site + visuel) ; post LinkedIn pour v0.2, v0.4, v0.6 et v1.0, facultatif pour les autres
 
 ---
 
@@ -21,27 +21,27 @@
 - [ ] **Phase 0** — Infrastructure, tests, outillage Claude Code (4 j)
 - [ ] **Phase 1** — Différences finies 1D (5 j) → 🚀 v0.1
 - [ ] **Phase 2** — Volumes finis 1D et chocs (5 j) → 🚀 v0.2
-- [ ] **Phase 3** — 2D cartésien et solveurs linéaires (5 j) → 🚀 v0.3
-- [ ] **Phase 4** — Éléments finis (7½ j) → 🚀 v0.4
+- [ ] **Phase 3** — 2D cartésien et solveurs linéaires (5½ j) → 🚀 v0.3
+- [ ] **Phase 4** — Éléments finis (8 j) → 🚀 v0.4
 - [ ] **Phase 5** — Méthodes spectrales (2½ j) → 🚀 v0.5
-- [ ] **Phase 6** — Apprentissage scientifique, SciML (5 j) → 🚀 v0.6
+- [ ] **Phase 6** — Apprentissage scientifique, SciML (6 j) → 🚀 v0.6
 - [ ] **Phase 7** — Campagne de comparaison et bilan (4 j) → 🚀 v1.0
 - [ ] Bonus (voir fin du plan)
 
-### Calendrier indicatif (8 semaines)
+### Jalons (jours de travail effectifs cumulés)
 
-| Semaine | Cases | Publication |
-|---|---|---|
-| S1 | 0.1 → 1.1 | |
-| S2 | 1.2 → 1.5 | v0.1 |
-| S3 | 2.1 → 2.4 | v0.2 |
-| S4 | 3.1 → 3.5 | v0.3 |
-| S5 | 4.1 → 4.4 | |
-| S6 | 4.5 → 5.2 | v0.4 |
-| S7 | 5.3 → 6.3 | v0.5 |
-| S8 | 6.4 → 7.4 | v0.6, v1.0 |
+| Jalon | Jours cumulés |
+|---|---|
+| Phase 0 (sauf 0.5 et 0.6) | 3 |
+| v0.1 (avec 0.5 et 0.6) | 9 |
+| v0.2 | 14 |
+| v0.3 | 19½ |
+| v0.4 | 27½ |
+| v0.5 | 30 |
+| v0.6 | 36 |
+| v1.0 | 40 |
 
-**Règle de coupe** : si j'ai plus de 3 jours de retard à la fin de S4, couper dans cet ordre : multigrille 2D en 3.3 (garder le 1D et CG+ILU) → DF en marches d'escalier (cas D, 7.1) → 5.2 (Tchebychev) → 6.2 (PINN inverse). On ne coupe jamais : les tests 🔒, la phase 4, le FNO, les publications.
+**Règle de coupe** : si j'ai dépassé 22½ jours de travail effectifs à la fin de la phase 3, couper dans cet ordre : multigrille 2D en 3.3 (garder le 1D et CG+ILU) → DF en marches d'escalier (cas D, 7.1) → 5.2 (Tchebychev) → 6.2 (PINN inverse). Ce qui est coupé passe en bonus ; si c'est une méthode de la matrice de 7.1, sa case devient ⏸. On ne coupe jamais : les tests 🔒, la phase 4, le FNO, les publications (tag + README + site).
 
 ### Compétences visées
 
@@ -81,7 +81,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 
 | Limite | Ajout |
 |---|---|
-| Pas de non-linéarité ni de chocs | Burgers $\partial_t u + \partial_x(u^2/2) = 0$ — phase 2 ; réutilisé pour le FNO en 6.3 |
+| Pas de non-linéarité ni de chocs | Burgers $\partial_t u + \partial_x(u^2/2) = 0$ — phase 2 ; réutilisé (version visqueuse) pour le FNO en 6.3 |
 | Vitesse constante peu réaliste | $\mathbf{a}(\mathbf{x})$ : rotation (disque de Zalesak, 3.4) ; écoulement potentiel autour d'un obstacle, calculé par mon propre solveur EF (4.6) |
 | Pas de système d'EDP ni d'ondes | Bonus B3 : Saint-Venant 1D (rupture de barrage) |
 | Pas de contrainte d'incompressibilité, pas de mécanique des structures | Ouvertures après le projet : Stokes, élasticité |
@@ -90,20 +90,25 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 
 ## 2. Règles de travail avec Claude Code
 
-1. **Une case = une session.** Commande `/etape` (ou `/etape 2.3`) : Claude lit PLAN.md, prend la première case non cochée et applique le protocole ci-dessous.
-2. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, validation, puis code.
-3. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅ ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution.
-4. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas.
-5. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
-6. **Définition de « fait » (🔒), pour toute case de code :**
+1. **Une case = une session.** Commande `/etape` (ou `/etape 2.3`) : Claude lit PLAN.md, prend la première case non cochée **dans l'ordre d'exécution** (une case marquée « à faire avant X.Y » attend X.Y) et applique le protocole ci-dessous.
+2. **Garde-fou : critère irréaliste = on s'arrête.** Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
+3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, validation, puis code.
+4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅ ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution.
+5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas.
+6. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
+7. **Définition de « fait » (🔒), pour toute case de code :**
    1. chaque critère ✅ est un test permanent dans `tests/test_X_Y_<nom>.py` ;
-   2. si la case produit des nombres (tableau d'erreurs, masse, vitesse de choc…), une **référence** est enregistrée dans `tests/reference/X.Y.json` et comparée à tolérance serrée (rtol 1e−8 ; plus large pour le SciML) : un changement silencieux de résultat est détecté même si l'ordre reste bon ;
+   2. si la case produit des nombres (tableau d'erreurs, masse, vitesse de choc…), une **référence** est enregistrée dans `tests/reference/X.Y.json` et comparée à tolérance serrée : un changement silencieux de résultat est détecté même si l'ordre reste bon. Tolérances :
+      - rtol 1e−6 par défaut pour les résultats issus de calculs directs (la CI tourne sous Linux, moi sous Windows, avec des BLAS différents) ;
+      - résultat qui passe par un solveur itératif (CG, GMRES, multigrille) : rtol = max(1e−6, 100 × tolérance d'arrêt du solveur) ; un nombre d'itérations se compare à ±1 près (tolérance absolue) ;
+      - SciML : tolérance large, adaptée à la case ;
+      - jamais de temps CPU, de nombre de threads ou de valeur dépendante de la machine dans une référence (les temps vont dans `results/`, pas dans `tests/reference/`) ;
    3. la **suite complète** est verte (`pytest`, tests lents compris), pas seulement les tests de la case ;
    4. case cochée, commit `X.Y : <résumé>`.
 
    Ensuite, ces tests et références sont **figés** : les modifier exige mon accord explicite (le hook de garde le demande). Si une case future casse un test figé, on corrige le code, pas le test.
-7. **Deux vitesses de tests** : `pytest -m "not slow"` (< 1 min, lancé automatiquement par les hooks et avant chaque commit) ; `pytest` complet (études de convergence, SciML) avant de cocher une case et dans la CI à chaque push.
-8. **Journal** : `notes/journal.md`, 3 lignes par session (fait / appris / idée de post).
+8. **Deux vitesses de tests** : `pytest -m "not slow"` (< 1 min, lancé automatiquement par les hooks et avant chaque commit) ; `pytest` complet (études de convergence, SciML) avant de cocher une case et dans la CI à chaque push.
+9. **Journal** : `notes/journal.md`, créé à la première session de travail ; 3 lignes par session (fait / appris / idée de post) et le temps passé.
 
 ### Bloc à copier dans `CLAUDE.md`
 
@@ -117,6 +122,8 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Interface commune dans numbench/core/. Chaque solveur calcule ses erreurs avec sa propre quadrature (Solution.error) ; Solution.evaluate sert aux figures.
 - Toute méthode a un test de convergence par solution manufacturée : ordre observé à ±0.15 de l'ordre théorique.
 - Non-régression : tests et références d'une case validée sont figés. Ne jamais les modifier pour faire passer du code ; corriger le code. Si un changement de test semble justifié, me le demander.
+- Références (tests/reference/) : rtol 1e−6 par défaut (calculs directs ; CI Linux et poste Windows ont des BLAS différents) ; solveur itératif : rtol = max(1e−6, 100 × tolérance d'arrêt), nombres d'itérations à ±1 ; SciML : tolérance large. Jamais de temps CPU, de nombre de threads ni de valeur dépendante de la machine dans une référence (les temps vont dans results/).
+- Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 - Une case n'est cochée que si la suite complète `pytest` est verte.
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
@@ -161,6 +168,8 @@ numbench/
 
 ## Phase 0 — Infrastructure, tests, outillage Claude Code (4 j)
 
+**Ordre d'exécution :** 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → phase 1. Les cases 0.5 et 0.6 ne servent qu'à la publication v0.1 : elles se font juste avant 1.5.
+
 - [x] **0.1 Squelette du dépôt** 🤖 (½ j)
   - [x] Dépôt **hors de OneDrive** (la synchro gêne git et les environnements virtuels), ex. `C:\dev\numbench` ; y déplacer PLAN.md
   - [x] git, arborescence, `pyproject.toml` (`pip install -e .` et extra `[sciml]`), pytest, ruff, `.gitignore`, `CLAUDE.md`
@@ -182,22 +191,22 @@ numbench/
   - [ ] 🤖 `core/mms.py` : SymPy → fonctions NumPy
   - ✅ le f de SymPy coïncide avec mon calcul en quelques points
   - [ ] 🔒 non-régression
-- [ ] **0.5 Visualisation** 🤖 (½ j)
+- [ ] **0.5 Visualisation** 🤖 (½ j) (à faire avant 1.5)
   - [ ] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte
-- [ ] **0.6 Site de notes** 🤖 (½ j)
+- [ ] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.5)
   - [ ] MkDocs Material + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
-  - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris ; `notes/journal.md` créé
+  - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
   - ✅ le site est en ligne avec une page de test contenant une équation
 - [ ] **0.7 Filet de non-régression** 🤖 (½ j)
   - [ ] marqueur pytest `slow` ; convention `tests/test_X_Y_<nom>.py`
-  - [ ] utilitaire `check_reference("X.Y", valeurs, rtol)` qui compare à `tests/reference/X.Y.json` ; option `pytest --update-reference` (utilisée seulement avec mon accord)
+  - [ ] utilitaire `check_reference("X.Y", valeurs, rtol=1e-6)` qui compare à `tests/reference/X.Y.json` (tolérances du §2, règle 7.2 : rtol plus large pour les solveurs itératifs et le SciML, tolérance absolue pour les nombres d'itérations) ; option `pytest --update-reference` (utilisée seulement avec mon accord)
   - [ ] `pre-commit` (git) : ruff + `pytest -m "not slow"` avant chaque commit — protège aussi mes propres commits ✍️
   - ✅ **sabotage volontaire** : modifier un coefficient du `DummySolver` fait échouer la suite (test de référence rouge), le remettre la fait repasser
 - [ ] **0.8 Outillage Claude Code : skills et hooks** 🤖 (½ j)
-  - [ ] skill `/etape [X.Y]` : lit PLAN.md, trouve la case, identifie son type (🧠/✍️/🤖) et applique le protocole du §2 jusqu'à la définition de « fait » (tests, référence, suite complète, coche, commit)
+  - [ ] skill `/etape [X.Y]` : lit PLAN.md, trouve la case (dans l'ordre d'exécution), identifie son type (🧠/✍️/🤖) et applique le protocole du §2 jusqu'à la définition de « fait » (tests, référence, suite complète, coche, commit). **Première étape** : vérifier que chaque critère ✅ est atteignable (garde-fou du §2, règle 2) et s'arrêter sinon
   - [ ] skill `/relecture <fichier>` : relit un fichier ✍️ — bugs, cas limites, vectorisation, cohérence avec la dérivation de `notes/` — avec des indices, jamais de réécriture
-  - [ ] skill `/publication vX.Y` : régénère figures et GIF, met à jour README, page du site et CHANGELOG, vérifie la suite complète, tag, et propose un plan de post à partir de `notes/journal.md` (j'écris le post)
+  - [ ] skill `/publication` : squelette vide, rempli en 1.5
   - [ ] hook PostToolUse (Edit|Write sur `*.py`) : `ruff format` + `ruff check --fix` sur le fichier modifié
   - [ ] hook PreToolUse (Edit|Write) : **demande ma confirmation** avant toute modification d'un fichier listé dans `.claude/mes-fichiers.txt` (✍️), d'un test déjà commité, ou d'une référence de `tests/reference/`
   - [ ] hook Stop : si des `.py` ont changé, lance `pytest -m "not slow"` ; si c'est rouge, Claude ne peut pas terminer son tour et doit corriger (avec garde anti-boucle)
@@ -227,10 +236,11 @@ numbench/
   - ✅ ordre en temps 1 (Euler) et 2 (CN) à h fixe petit
   - ✅ l'explicite **explose** juste au-dessus de ma limite de stabilité et reste borné juste en dessous
   - [ ] 🔒 non-régression
-- [ ] **1.5 🚀 v0.1 — « Pourquoi ton schéma oscille »** (1 j)
+- [ ] **1.5 🚀 v0.1 — « Pourquoi ton schéma oscille »** (1 j) — après 0.5 et 0.6
   - [ ] 🤖 notebook Colab : curseur sur Pe_h, centré vs upwind vs solution exacte
-  - [ ] 🤖 `/publication v0.1` : README (but, figure, liens Colab et site), tag
-  - [ ] ✍️ post LinkedIn #1 : le Péclet de maille en une figure
+  - [ ] 🤖 compléter la skill `/publication vX.Y` : régénère figures et GIF, met à jour README, page du site et CHANGELOG, vérifie la suite complète, tag, et propose un plan de post à partir de `notes/journal.md` (j'écris le post)
+  - [ ] 🤖 `/publication v0.1` : README (but, figure, liens Colab et site), page du site, tag
+  - [ ] ✍️ (facultatif) post LinkedIn #1 : le Péclet de maille en une figure
 
 ## Phase 2 — Volumes finis 1D et chocs (5 j)
 
@@ -242,7 +252,7 @@ numbench/
 - [ ] **2.2 MUSCL et limiteurs** (1½ j)
   - [ ] 🧠 reconstruction linéaire par morceaux, propriété TVD, limiteurs minmod et van Leer, SSP-RK2
   - [ ] ✍️ MUSCL + SSP-RK2
-  - ✅ ordre ≈ 2 sur solution lisse sans extremum ; variation totale non croissante sur un créneau
+  - ✅ ordre ≈ 2 en L¹ sur solution lisse avec van Leer ; aux extrema (toujours présents en périodique), écrêtage par le limiteur et perte d'ordre en L∞ mesurés et documentés ; variation totale non croissante sur un créneau
   - [ ] 🔒 non-régression
 - [ ] **2.3 Burgers : chocs et détentes** (1½ j)
   - [ ] 🧠 solution faible, Rankine-Hugoniot ($s = (u_L+u_R)/2$), condition d'entropie, solveur de Riemann exact (flux de Godunov)
@@ -254,16 +264,16 @@ numbench/
   - [ ] 🤖 GIF : formation d'un choc (Burgers, sinus initial)
   - [ ] 🤖 `/publication v0.2` ; ✍️ post #2
 
-## Phase 3 — 2D cartésien et solveurs linéaires (5 j)
+## Phase 3 — 2D cartésien et solveurs linéaires (5½ j)
 
 - [ ] **3.1 Grilles cartésiennes en dimension d** 🤖 (1 j)
-  - [ ] `mesh/cartesian.py` pour d = 1, 2, 3 ; Laplacien par sommes de Kronecker ; DF 2D advection-diffusion + Crank-Nicolson
-  - ✅ ordre 2 en espace sur solution manufacturée 2D ; le même code tourne en 3D sur une petite grille
+  - [ ] `mesh/cartesian.py` pour d = 1, 2, 3 ; Laplacien par sommes de Kronecker ; DF 2D advection-diffusion avec champ de vitesse $\mathbf a(\mathbf x)$ variable + Crank-Nicolson (sert aussi au disque de Zalesak en 7.1, où le DF centré oscillera fortement : c'est ce qu'on veut montrer)
+  - ✅ ordre 2 en espace sur solution manufacturée 2D, avec $\mathbf a$ constant puis le champ de rotation de 0.4 ; le même code tourne en 3D sur une petite grille
   - [ ] 🔒 non-régression
 - [ ] **3.2 Gradient conjugué** (1 j)
   - [ ] 🧠 pourquoi CG pour une matrice SDP ; conditionnement $\kappa \sim h^{-2}$ du Laplacien ; nombre d'itérations $\sim \sqrt{\kappa}$
   - [ ] ✍️ `linalg/cg.py`
-  - ✅ même solution que `spsolve` à 1e−10 ; nombre d'itérations ∝ 1/h mesuré
+  - ✅ tolérance d'arrêt 1e−12 sur le résidu relatif (résidu mis à jour par récurrence : le résidu vrai plafonne vers ε·κ ≈ 6e−12 en 256²) ; écart relatif à `spsolve` ≤ κ(h) × 1e−12 sur des grilles jusqu'à 256², avec κ(h) = cot²(πh/2) exact pour le Laplacien à 5 points (l'écart est borné par κ × résidu, et κ ∼ h⁻² : ≈ 2,7e4 en 256²) ; nombre d'itérations ∝ 1/h mesuré
   - [ ] 🔒 non-régression
 - [ ] **3.3 Préconditionnement et multigrille** (1½ j)
   - [ ] 🧠 lisseurs (Jacobi pondéré, Gauss-Seidel), restriction / prolongation, cycle en V, pourquoi le coût est O(N)
@@ -271,15 +281,19 @@ numbench/
   - [ ] 🤖 extension 2D et utilisation comme préconditionneur de CG
   - ✅ nombre d'itérations du multigrille indépendant de h (±2) ; tableau temps / itérations : direct, CG, CG+ILU (SciPy), CG+multigrille, jusqu'à 1024²
   - [ ] 🔒 non-régression
-- [ ] **3.4 VF 2D cartésien et disque de Zalesak** 🤖 (1 j)
+- [ ] **3.4 VF cartésiens : disque de Zalesak et advection-diffusion** 🤖 (1½ j)
   - [ ] MUSCL 2D (flux en x et en y sur le même état), champ de rotation $\mathbf a(\mathbf x)$
+  - [ ] vitesses évaluées au centre des faces : pour la rotation solide, $a_x$ ne dépend que de y et $a_y$ que de x, donc la divergence discrète est exactement nulle et un état constant est préservé
   - ✅ masse conservée à 1e−12 ; après un tour, erreur L¹ MUSCL < upwind ; dépassement du [min, max] initial < 1 % avec limiteur
+  - ✅ un champ constant reste constant à 1e−13 après un tour (valeur entrante aux bords = cette constante : le champ de rotation n'est pas nul sur le bord du carré)
+  - [ ] advection-diffusion en dimension d (cas A, C et E de 7.1 ; reprise par Burgers visqueux en 6.3) : flux diffusif à deux points, diffusion implicite, advection MUSCL + SSP-RK2 explicite ; conditions périodiques et Dirichlet (cellules fantômes) ; état stationnaire (cas C) atteint par marche en temps
+  - ✅ ordre 2 en espace, en L¹, sur solutions manufacturées (`core/mms.py`) périodiques et Dirichlet ; ordre en temps fixé par le découpage (Lie : 1, Strang : 2) ; ν = 0 redonne le MUSCL sans diffusion (en 1D, celui de 2.2) à 1e−12 près
   - [ ] 🔒 non-régression
 - [ ] **3.5 🚀 v0.3 — « Faire tourner un disque entaillé »** (½ j)
   - [ ] 🤖 GIF Zalesak (upwind vs MUSCL minmod vs MUSCL van Leer) + courbe « temps de résolution vs N » des solveurs linéaires
-  - [ ] 🤖 `/publication v0.3` ; ✍️ post #3
+  - [ ] 🤖 `/publication v0.3` ; ✍️ post #3 (facultatif)
 
-## Phase 4 — Éléments finis (7½ j)
+## Phase 4 — Éléments finis (8 j)
 
 - [ ] **4.1 P1 en 1D** (1½ j)
   - [ ] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 : que remarques-tu ?
@@ -289,7 +303,7 @@ numbench/
 - [ ] **4.2 SUPG en 1D** (1 j)
   - [ ] 🧠 pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
   - [ ] ✍️ ajout du terme SUPG
-  - [ ] 🤖 figure « couche limite » : DF centré, DF upwind, EF Galerkin, EF SUPG, Pe de 1 à 10⁴ (complétée en 5.2 et 6.1, reprise dans le cas C)
+  - [ ] 🤖 figure « couche limite » : DF centré, DF upwind, VF MUSCL (3.4), EF Galerkin, EF SUPG, Pe de 1 à 10⁴ (complétée en 5.2 et 6.1, reprise dans le cas C)
   - ✅ erreur nodale < 1e−10 sur la couche limite pour Pe_h de 0.1 à 100
   - [ ] 🔒 non-régression
 - [ ] **4.3 Maillages 2D** 🤖 (½ j)
@@ -302,9 +316,11 @@ numbench/
   - [ ] 🤖 assemblage vectorisé (tous les éléments en un bloc NumPy puis `coo_matrix`), écrit pour des simplexes en dimension d ; Dirichlet et Neumann ; résolution directe et par mon CG
   - ✅ assemblage vectorisé identique à ma version en boucle ; ordre 2 en L², 1 en H¹ sur le carré **et** le carré troué
   - [ ] 🔒 non-régression
-- [ ] **4.5 Advection-diffusion 2D : Galerkin vs SUPG** 🤖 (1½ j)
+- [ ] **4.5 Advection-diffusion : Galerkin vs SUPG (2D et 1D périodique)** 🤖 (2 j)
   - [ ] termes d'advection ($\mathbf a(\mathbf x)$ quelconque) et SUPG ; instationnaire avec CN (matrice de masse) ; solveur direct ou GMRES (matrice non symétrique)
   - ✅ ordre 2 en L² en régime diffusif ; pour Pe_h = 100, dépassements Galerkin vs SUPG **mesurés et documentés** (objectif SUPG < 5 %, non bloquant : SUPG garde de petites oscillations près des couches)
+  - [ ] EF P1 1D périodique instationnaire (cas A et B de 7.1, figure 5.3) : maillage de segments (simplexes 1D) dont le dernier nœud est identifié au premier ; même assemblage en dimension d, même SUPG, même Crank-Nicolson
+  - ✅ ordre 2 en L² (erreur par quadrature) sur solution manufacturée périodique 1D
   - [ ] 🔒 non-régression
 - [ ] **4.6 Panache autour d'un obstacle** (1 j)
   - [ ] 🧠 écoulement potentiel : $\mathbf a = \nabla\varphi$, $\Delta\varphi = 0$, φ imposé en entrée et en sortie, $\partial_n\varphi = 0$ sur les parois et l'obstacle
@@ -318,9 +334,10 @@ numbench/
 ## Phase 5 — Méthodes spectrales (2½ j)
 
 - [ ] **5.1 Fourier 1D** (1 j)
-  - [ ] 🧠 dérivation dans l'espace de Fourier, solution exacte mode par mode, aliasing (règle des 2/3)
+  - [ ] 🧠 dérivation dans l'espace de Fourier, solution exacte mode par mode, aliasing (règle des 2/3) ; solution exacte pour $u_0 = \exp(\sin 2\pi x)$ : ses coefficients de Fourier s'expriment avec les fonctions de Bessel modifiées $I_k(1)$, donc $u(x, t)$ est une série exacte (`scipy.special.iv`, $|k| \le 40$ suffit)
   - [ ] ✍️ `spectral/fourier.py` : FFT, facteur intégrant (exact en temps pour ce problème linéaire)
-  - ✅ erreur ≈ précision machine avant N = 64 pour une donnée initiale analytique ; sur un créneau, dépassement de Gibbs qui ne diminue pas quand N augmente
+  - ✅ avec $u_0 = \exp(\sin 2\pi x)$, erreur ≈ précision machine avant N = 64, comparée à la solution exacte en série de Bessel (ν > 0) ; la courbe erreur vs N est tracée en semi-log
+  - ✅ créneau en advection pure (ν = 0, facteur intégrant exact), initialisé par ses **coefficients de Fourier exacts** (série tronquée, pas d'échantillonnage : l'interpolant d'un créneau échantillonné dépasse de ≈ 14 % ou ≈ 3 % selon la position du saut par rapport aux nœuds) : le dépassement maximal, mesuré sur l'interpolant trigonométrique évalué sur une grille 8× plus fine (zero-padding), reste ≈ 9 % et ne diminue pas quand N augmente. Avec ν > 0, le dépassement disparaît pour t > 0 : le documenter dans `notes/`
   - [ ] 🔒 non-régression
 - [ ] **5.2 Collocation de Tchebychev 1D** (1 j)
   - [ ] 🧠 points de Gauss-Lobatto, matrice de dérivation, phénomène de Runge
@@ -328,34 +345,40 @@ numbench/
   - ✅ convergence exponentielle pour Pe modéré ; nombre de points nécessaire en fonction de Pe documenté
   - [ ] 🔒 non-régression
 - [ ] **5.3 🚀 v0.5 — « Exponentiel vs algébrique »** (½ j)
-  - [ ] 🤖 une figure : erreur vs ddl pour DF, VF, EF et spectral sur le cas lisse — des droites contre une courbe qui plonge
-  - [ ] 🤖 `/publication v0.5` ; ✍️ post #5
+  - [ ] 🤖 figure erreur vs ddl sur des problèmes lisses — panneau principal : problème du cas A ($u_0 = \exp(\sin 2\pi x)$ ; paramètres fixés ici et repris tels quels en 7.1) avec DF (1.4), VF (3.4), EF (4.5) et Fourier (5.1) ; second panneau : couche limite à Pe ≈ 1 (cas C) avec DF (1.2), EF (4.1) et Tchebychev (5.2) — des droites contre des courbes qui plongent
+  - [ ] 🤖 `/publication v0.5` ; ✍️ post #5 (facultatif)
 
-## Phase 6 — Apprentissage scientifique, SciML (5 j)
+## Phase 6 — Apprentissage scientifique, SciML (6 j)
 
 Fil rouge : **où le ML apporte-t-il vraiment quelque chose face à des solveurs que je maîtrise ?** Comparaison honnête, coût d'entraînement compris.
 
-- [ ] **6.1 PINN : problème direct** (1½ j)
+- [ ] **6.1 PINN : problème direct** (2 j)
   - [ ] 🧠 principe : réseau $u_\theta(x)$, perte = résidu de l'EDP aux points de collocation (dérivées par différentiation automatique) + conditions aux limites ; lien avec la collocation de 5.2 ; biais spectral des réseaux et pourquoi il gêne les couches limites
   - [ ] ✍️ `sciml/pinn.py` en PyTorch pour la couche limite 1D (prise en main de PyTorch incluse)
   - [ ] 🤖 ajout du PINN à la figure « couche limite »
   - ✅ graine fixée : erreur L² < 1e−2 pour Pe = 1 ; dégradation mesurée et documentée pour Pe = 10, 100 ; comparaison erreur / temps avec SUPG (nodalement exact en 4.2)
+  - [ ] 🤖 PINN 2D sur le carré troué (cas D de 7.1) : points de collocation tirés dans le domaine, sans maillage ; s'appuie sur `sciml/pinn.py` (✍️) sans le modifier
+  - ✅ graine fixée : erreur L² < 1e−2 sur la solution manufacturée de 4.4 ; erreur et temps (entraînement compris) comparés à EF P1 (4.4) sur le même problème
   - [ ] 🔒 non-régression (tests marqués `slow`, tolérances adaptées)
 - [ ] **6.2 PINN : problème inverse** (1 j)
   - [ ] 🧠 retrouver ν à partir de quelques mesures bruitées de u ; pourquoi c'est là que les PINN sont compétitifs (pas de maillage, données et physique dans la même perte)
-  - [ ] ✍️ ν devient un paramètre entraînable, advection-diffusion instationnaire 1D
+  - [ ] ✍️ ν devient un paramètre entraînable, advection-diffusion instationnaire 1D sur le problème du cas A (périodique, $u_0 = \exp(\sin 2\pi x)$ ; la série de Bessel de 5.1 fournit les mesures synthétiques)
   - [ ] 🤖 méthode classique de référence : moindres carrés (`scipy.optimize`) autour de mon solveur DF de 1.4
   - ✅ ν retrouvé à 5 % près avec 20 mesures bruitées à 1 % ; précision et temps comparés à la méthode classique
+  - ✅ problème direct (ν connu) sur le cas A : erreur L² mesurée et documentée (case PINN × A de 7.1)
   - [ ] 🔒 non-régression
-- [ ] **6.3 Opérateur neuronal de Fourier (FNO) pour Burgers** (2 j)
-  - [ ] 🧠 apprendre l'opérateur $u_0 \mapsto u(T)$ plutôt qu'une solution ; couche de convolution spectrale (FFT + troncature des modes : lien direct avec la phase 5)
-  - [ ] 🤖 jeu de données généré par mon solveur MUSCL de 2.3 (~1000 conditions initiales aléatoires régulières), séparation entraînement / test
+- [ ] **6.3 Opérateur neuronal de Fourier (FNO) pour Burgers** (2½ j)
+  - [ ] 🧠 apprendre l'opérateur $u_0 \mapsto u(T)$ plutôt qu'une solution ; couche de convolution spectrale (FFT + troncature des modes : lien direct avec la phase 5) ; le FNO tronque les modes de Fourier, il ne peut donc pas représenter un choc (Gibbs, cf. 5.1). L'entraînement se fait sur Burgers visqueux $\partial_t u + \partial_x(u^2/2) = \nu\,\partial_{xx} u$, avec ν de l'ordre de 0.1 comme dans le benchmark original de Li et al.
+  - [ ] 🤖 Burgers visqueux : flux de Godunov de 2.3 branché sur l'advection-diffusion VF de 3.4 (diffusion implicite, sinon pas de temps ∝ h²/ν), dans un module séparé qui ne modifie pas le code ✍️ de 2.3
+    - ✅ ordre observé sur solution manufacturée de Burgers visqueux (`core/mms.py`), mesuré en L¹ ; convergence vers une solution de référence fine
+    - ✅ ν = 0 redonne le solveur de 2.3 à 1e−12 près (donnée régulière, avant la formation du choc)
+  - [ ] 🤖 jeu de données généré par ce solveur visqueux (~1000 conditions initiales aléatoires régulières) sur 1024 points, sous-échantillonné à 256 pour le FNO ; séparation entraînement / test
   - [ ] ✍️ couche de convolution spectrale 1D
   - [ ] 🤖 reste du réseau, entraînement (Colab GPU si le CPU est trop lent)
-  - ✅ erreur relative L² de test < 10 % ; temps d'inférence vs solveur ; **seuil de rentabilité** (nombre de requêtes à partir duquel génération des données + entraînement + inférence < solveur seul) ; comportement hors distribution (conditions initiales plus raides) documenté
+  - ✅ erreur relative L² de test < 10 % ; temps d'inférence vs solveur ; **seuil de rentabilité** (nombre de requêtes à partir duquel génération des données + entraînement + inférence < solveur seul) ; comportement sur des cas à ν plus petit, jusqu'au Burgers non visqueux avec choc, documenté (on s'attend à des oscillations de Gibbs autour du choc)
   - [ ] 🔒 non-régression
 - [ ] **6.4 🚀 v0.6 — « Le machine learning remplace-t-il les solveurs ? »** (½ j)
-  - [ ] 🤖 figures : PINN vs SUPG quand Pe augmente ; FNO vs MUSCL sur un cas de test ; courbe de rentabilité
+  - [ ] 🤖 figures : PINN vs SUPG quand Pe augmente ; PINN vs EF P1 sur le carré troué ; FNO vs MUSCL sur un cas de test ; courbe de rentabilité
   - [ ] 🤖 `/publication v0.6` ; ✍️ post #6
 
 ## Phase 7 — Campagne de comparaison et bilan (4 j)
@@ -364,20 +387,33 @@ Fil rouge : **où le ML apporte-t-il vraiment quelque chose face à des solveurs
 
   | Cas | Description | Favoris attendus |
   |---|---|---|
-  | A — Lisse périodique | $u_0 = \sin(2\pi x)$, solution exacte $e^{-\nu k^2 t}\sin(k(x - at))$ | Spectral |
-  | B — Front raide | créneau advecté avec ν très petit ; Zalesak en 2D | VF MUSCL |
+  | A — Lisse périodique | $u_0 = \exp(\sin 2\pi x)$, solution exacte en série de Bessel de 5.1 ($\sin(2\pi x)$ serait représenté exactement dès N = 3 : la figure 5.3 ne montrerait aucune courbe) | Spectral |
+  | B — Front raide | créneau 1D advecté avec ν très petit ; disque de Zalesak en 2D | VF MUSCL |
   | C — Couche limite | stationnaire 1D, Pe de 1 à 10⁴ (figure de 4.2 complétée) | upwind / SUPG / Tchebychev ; PINN en difficulté |
   | D — Géométrie complexe | diffusion sur carré troué, solution manufacturée ; DF volontairement en « marches d'escalier » | EF P1 |
   | E — Grande grille régulière | diffusion 2D instationnaire, Dirichlet, jusqu'à 1024² | DF + multigrille |
 
-  - ✅ chaque cas tourne pour chaque méthode applicable ; perte d'ordre des DF en marches d'escalier mesurée
+  Matrice méthodes × cas prévue (avec la case de PLAN.md qui fournit le solveur) :
+
+  | Cas | DF | VF | EF | Spectral | PINN |
+  |---|---|---|---|---|---|
+  | A | ✅ 1.4 | ✅ 3.4 | ✅ 4.5 | ✅ Fourier 5.1 | ✅ 6.2 |
+  | B 1D | ✅ 1.4 | ✅ 2.2, 3.4 | ✅ 4.5 | ✅ Fourier 5.1 | ❌ |
+  | B 2D | ✅ 3.1 | ✅ 3.4 | ✅ 4.5 | ❌ | ❌ |
+  | C | ✅ 1.2 | ✅ 3.4 | ✅ 4.1, 4.2 | ✅ Tchebychev 5.2 | ✅ 6.1 |
+  | D | ✅ 7.1 (marches d'escalier) | ⏸ B7 | ✅ 4.4 | ❌ | ✅ 6.1 |
+  | E | ✅ 3.1, 3.3 | ✅ 3.4 | ✅ 4.5 | ⏸ B6 | ❌ |
+
+  ✅ testé · ❌ inadapté par nature (justifié dans `notes/`) · ⏸ non codé, renvoyé en bonus (signalé explicitement dans le rapport). Justifications prévues des ❌ : PINN sur un front raide (le résidu fort de l'EDP n'a pas de sens sur une discontinuité ; biais spectral) ; spectral sur Zalesak (champ de rotation non périodique, solution discontinue) ; spectral sur le carré troué (une base spectrale globale exige un domaine tensoriel) ; PINN sur E (le cas mesure le passage à l'échelle d'un solveur sur grille : sans objet pour un PINN). Le FNO n'entre pas dans la matrice : c'est un modèle de substitution appris sur une famille de problèmes, comparé à MUSCL sur Burgers en 6.3.
+
+  - ✅ toutes les cases « testé » de la matrice tournent ; chaque « inadapté » est justifié dans `notes/`, chaque « non codé » renvoie à un bonus ; aucune case vide ni ambiguë ; perte d'ordre des DF en marches d'escalier mesurée
   - [ ] 🔒 non-régression
 - [ ] **7.2 Métriques et automatisation** 🤖 (1 j)
   - [ ] erreurs L² et L∞ vs h **et** vs ddl ; ordre observé ; **erreur vs temps CPU** (entraînement compris pour le SciML) ; conservation de la masse ; dépassements ; variation totale (cas B)
   - [ ] `scripts/run_benchmark.py` : matrice méthodes × cas → CSV dans `results/` + une figure par cas
   - ✅ une seule commande reproduit toutes les figures ; graines, versions des bibliothèques et machine enregistrées
 - [ ] **7.3 Rapport** 🧠 (1½ j)
-  - [ ] `notes/rapport.md` : pour chaque méthode, forces et faiblesses **démontrées par mes figures** ; tableau de décision « quelle méthode pour quel problème », SciML inclus
+  - [ ] `notes/rapport.md` : pour chaque méthode, forces et faiblesses **démontrées par mes figures** ; tableau de décision « quelle méthode pour quel problème », SciML inclus, construit sur la matrice de 7.1 : chaque ❌ y est justifié, chaque ⏸ signalé explicitement comme non codé
 - [ ] **7.4 🚀 v1.0** (½ j)
   - [ ] 🤖 `/publication v1.0` : README final (GIF en tête, tableau de décision, liens site et Colab)
   - [ ] ✍️ post bilan (carrousel PDF LinkedIn des 6 meilleures figures) ; éventuellement un post « comment j'ai encadré Claude Code pour apprendre sans tricher » (skills, hooks, cases ✍️)
@@ -395,8 +431,8 @@ Fil rouge : **où le ML apporte-t-il vraiment quelque chose face à des solveurs
 - [ ] **B3 — Saint-Venant 1D** (2–3 j) — profil CFD industrie : système hyperbolique, flux HLL, rupture de barrage vs solution exacte
 - [ ] **B4 — SciML avancé** (2–3 j) — profil thèse : solveur DF différentiable (PyTorch) et méthode adjointe dérivée à la main pour le problème inverse de 6.2 ; ou DeepONet comparé au FNO
 - [ ] **B5 — EF P2** (1½ j) : ✅ ordre 3 en L²
-- [ ] **B6 — Fourier 2D** (½ j) : ✅ convergence exponentielle en 2D
-- [ ] **B7 — VF 2D non structuré, ordre 1** (2 j) : flux diffusif à deux points ; perte de consistance documentée sur maillage non admissible (gmsh ne garantit pas des triangles aigus)
+- [ ] **B6 — Spectral 2D** (1 j) : Fourier 2D (½ j), ✅ convergence exponentielle en 2D ; Tchebychev 2D par produit tensoriel, sur le principe des sommes de Kronecker de 3.1 (½ j), ✅ convergence exponentielle sur le cas E → remplit la case Spectral × E (⏸) de 7.1
+- [ ] **B7 — VF 2D non structuré, ordre 1** (2 j) : flux diffusif à deux points ; perte de consistance documentée sur maillage non admissible (gmsh ne garantit pas des triangles aigus) → remplit la case VF × D (⏸) de 7.1
 - [ ] **B8 — Performance** : Numba sur 2 noyaux (½ j) ; C++17 + pybind11 + Eigen seulement si je veux du C++ sur mon CV (3 j) ; ✅ résultats identiques à 1e−12, tableau d'accélération
 - [ ] **B9 — EF P1 3D (tétraèdres)** (2 j) : extension directe si l'assemblage 4.4 est bien écrit en dimension d
 
