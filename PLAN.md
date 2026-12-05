@@ -4,7 +4,7 @@
 
 **Double cible :** sortir avec les compétences attendues en **industrie de la simulation** (solveurs creux, maillages, vérification, CI, performance, modèles de substitution) **et** en **thèse** (dérivations, analyse de stabilité et de convergence, rédaction).
 
-**Durée :** tronc commun ≈ 40 jours de travail effectifs. Je travaille à côté de l'alternance et des cours, donc le calendrier se compte en jours de travail, pas en semaines. Je note dans `notes/journal.md` le temps passé à chaque session. Les bonus seulement si j'ai de l'avance.
+**Durée :** tronc commun ≈ 40 jours de travail effectifs. Je travaille à côté de l'alternance et des cours, donc le calendrier se compte en jours de travail, pas en semaines. Les bonus seulement si j'ai de l'avance.
 
 **Légende**
 - 🧠 Maths à la main dans `notes/`, **avant** tout code
@@ -94,7 +94,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 2. **Garde-fou : critère irréaliste = on s'arrête.** Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, validation, puis code.
 4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅ ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution.
-5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas.
+5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas. S'il juge qu'au moins 90 % de ce qu'il fallait faire est juste, il peut compléter et mettre au propre la note, puis cocher la case.
 6. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
 7. **Définition de « fait » (🔒), pour toute case de code :**
    1. chaque critère ✅ est un test permanent dans `tests/test_X_Y_<nom>.py` ;
@@ -108,8 +108,6 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 
    Ensuite, ces tests et références sont **figés** : les modifier exige mon accord explicite (le hook de garde le demande). Si une case future casse un test figé, on corrige le code, pas le test.
 8. **Deux vitesses de tests** : `pytest -m "not slow"` (< 1 min, lancé automatiquement par les hooks et avant chaque commit) ; `pytest` complet (études de convergence, SciML) avant de cocher une case et dans la CI à chaque push.
-9. **Journal** : `notes/journal.md`, créé à la première session de travail ; 3 lignes par session (fait / appris / idée de post) et le temps passé.
-
 ### Bloc à copier dans `CLAUDE.md`
 
 ```markdown
@@ -127,7 +125,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Une case n'est cochée que si la suite complète `pytest` est verte.
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
-- Les cases 🧠 et ✍️ sont cochées par moi ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
+- Les cases 🧠 et ✍️ sont cochées par moi ou par Claude uniquement si Claude valide que au moins 90% de ce qu'il fallait faire est juste ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
 ```
 
 ---
@@ -181,11 +179,11 @@ numbench/
   - [x] `Solution` : nb de ddl, valeurs, temps CPU, `evaluate(x)` (figures), `error(u_exact, norm)` (quadrature propre à la méthode)
   - ✅ un `DummySolver` qui renvoie la solution exacte donne une erreur nulle
   - [x] 🔒 non-régression
-- [ ] **0.3 Normes et études de convergence** (½ j)
-  - [ ] 🧠 normes L², L∞, semi-norme H¹ pour nœuds / cellules / éléments ; pourquoi pondérer par $h^d$ ; pourquoi une norme aux nœuds est trompeuse pour les EF (superconvergence nodale)
-  - [ ] 🤖 `core/convergence.py` : tableau (h, ddl, erreurs, temps), ordre observé (régression log-log + raffinements successifs), export CSV, tracé log-log avec pente de référence
+- [x] **0.3 Normes et études de convergence** (½ j)
+  - [x] 🧠 normes L², L∞, semi-norme H¹ pour nœuds / cellules / éléments ; pourquoi pondérer par $h^d$ ; pourquoi une norme aux nœuds est trompeuse pour les EF (superconvergence nodale)
+  - [x] 🤖 `core/convergence.py` : tableau (h, ddl, erreurs, temps), ordre observé (régression log-log + raffinements successifs), export CSV, tracé log-log avec pente de référence
   - ✅ sur une erreur synthétique $e = C h^2$, ordre détecté 2 ± 0.01
-  - [ ] 🔒 non-régression
+  - [x] 🔒 non-régression
 - [ ] **0.4 Solutions manufacturées** (½ j)
   - [ ] 🧠 calculer f à la main pour $u = \sin(\pi x)\sin(\pi y)e^{-t}$, avec $\mathbf a$ constant puis $\mathbf a = (-(y-\tfrac12),\, x-\tfrac12)$
   - [ ] 🤖 `core/mms.py` : SymPy → fonctions NumPy
@@ -238,7 +236,7 @@ numbench/
   - [ ] 🔒 non-régression
 - [ ] **1.5 🚀 v0.1 — « Pourquoi ton schéma oscille »** (1 j) — après 0.5 et 0.6
   - [ ] 🤖 notebook Colab : curseur sur Pe_h, centré vs upwind vs solution exacte
-  - [ ] 🤖 compléter la skill `/publication vX.Y` : régénère figures et GIF, met à jour README, page du site et CHANGELOG, vérifie la suite complète, tag, et propose un plan de post à partir de `notes/journal.md` (j'écris le post)
+  - [ ] 🤖 compléter la skill `/publication vX.Y` : régénère figures et GIF, met à jour README, page du site et CHANGELOG, vérifie la suite complète, tag, et propose un plan de post à partir des `notes/` et de l'historique git de la version (j'écris le post)
   - [ ] 🤖 `/publication v0.1` : README (but, figure, liens Colab et site), page du site, tag
   - [ ] ✍️ (facultatif) post LinkedIn #1 : le Péclet de maille en une figure
 

@@ -12,7 +12,7 @@
 - Une case n'est cochée que si la suite complète `pytest` est verte.
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
-- Les cases 🧠 et ✍️ sont cochées par moi ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
+- Les cases 🧠 et ✍️ sont cochées par moi ou par Claude uniquement si Claude valide que au moins 90% de ce qu'il fallait faire est juste ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
 
 ## Environnement (Windows)
 - Python n'est pas dans le PATH : utiliser l'environnement virtuel du projet, `.venv\Scripts\python.exe` (créé à partir d'Anaconda, Python 3.12).
