@@ -184,11 +184,11 @@ numbench/
   - [x] 🤖 `core/convergence.py` : tableau (h, ddl, erreurs, temps), ordre observé (régression log-log + raffinements successifs), export CSV, tracé log-log avec pente de référence
   - ✅ sur une erreur synthétique $e = C h^2$, ordre détecté 2 ± 0.01
   - [x] 🔒 non-régression
-- [ ] **0.4 Solutions manufacturées** (½ j)
-  - [ ] 🧠 calculer f à la main pour $u = \sin(\pi x)\sin(\pi y)e^{-t}$, avec $\mathbf a$ constant puis $\mathbf a = (-(y-\tfrac12),\, x-\tfrac12)$
-  - [ ] 🤖 `core/mms.py` : SymPy → fonctions NumPy
+- [x] **0.4 Solutions manufacturées** (½ j)
+  - [x] 🧠 calculer f à la main pour $u = \sin(\pi x)\sin(\pi y)e^{-t}$, avec $\mathbf a$ constant puis $\mathbf a = (-(y-\tfrac12),\, x-\tfrac12)$
+  - [x] 🤖 `core/mms.py` : SymPy → fonctions NumPy
   - ✅ le f de SymPy coïncide avec mon calcul en quelques points
-  - [ ] 🔒 non-régression
+  - [x] 🔒 non-régression
 - [ ] **0.5 Visualisation** 🤖 (½ j) (à faire avant 1.5)
   - [ ] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte

@@ -10,6 +10,7 @@ from numbench.core.convergence import (
 from numbench.core.domain import Box, Domain
 from numbench.core.dummy import DummySolution, DummySolver
 from numbench.core.fields import ConstantField, as_field
+from numbench.core.mms import Manufactured
 from numbench.core.problem import Problem
 from numbench.core.solver import NORMS, Norm, Solution, Solver
 
@@ -23,6 +24,7 @@ __all__ = [
     "Domain",
     "DummySolution",
     "DummySolver",
+    "Manufactured",
     "Neumann",
     "Norm",
     "Periodic",
