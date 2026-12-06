@@ -302,7 +302,7 @@ numbench/
 Les cases 4.1 à 4.4 passent avant la phase 1 (voir l'ordre d'exécution en tête de la phase 0).
 
 - [ ] **4.1 P1 en 1D** (1½ j)
-  - [ ] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 (pas encore codé : écrire le schéma centré sur papier) : que remarques-tu ?
+  - [x] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 (pas encore codé : écrire le schéma centré sur papier) : que remarques-tu ?
   - [ ] ✍️ `fem/p1_1d.py` : boucle sur les éléments, quadrature de Gauss pour f, Dirichlet par élimination
   - ✅ ordre 2 en L², 1 en semi-norme H¹ (erreurs par quadrature, pas aux nœuds)
   - [ ] 🔒 non-régression
