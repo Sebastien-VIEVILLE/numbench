@@ -1,0 +1,32 @@
+#!/bin/sh
+# Git pre-commit hook (step 0.7 of PLAN.md): ruff + fast tests before every commit.
+#
+# Versioned in .githooks/; enable it once per clone with:
+#     git config core.hooksPath .githooks
+#
+# It uses the project's virtual environment (.venv), so it works even when Python is
+# not on the PATH (e.g. a commit from the VS Code Git panel). It checks the working
+# tree, not only the staged files; the CI runs the full suite on every push.
+
+if [ -x .venv/Scripts/python.exe ]; then
+    PY=.venv/Scripts/python.exe
+elif [ -x .venv/bin/python ]; then
+    PY=.venv/bin/python
+else
+    PY=python3
+fi
+
+fail() {
+    echo "pre-commit: $1 failed. $2" >&2
+    echo "pre-commit: commit aborted." >&2
+    exit 1
+}
+
+echo "pre-commit: ruff check"
+"$PY" -m ruff check . || fail "ruff check" "Fix with: $PY -m ruff check --fix ."
+
+echo "pre-commit: ruff format --check"
+"$PY" -m ruff format --check . || fail "ruff format" "Fix with: $PY -m ruff format ."
+
+echo "pre-commit: pytest -m \"not slow\""
+"$PY" -m pytest -m "not slow" -q || fail "pytest -m \"not slow\"" "Fix the failing tests."

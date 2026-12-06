@@ -92,7 +92,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 
 1. **Une case = une session.** Commande `/etape` (ou `/etape 2.3`) : Claude lit PLAN.md, prend la première case non cochée **dans l'ordre d'exécution** (une case marquée « à faire avant X.Y » attend X.Y) et applique le protocole ci-dessous.
 2. **Garde-fou : critère irréaliste = on s'arrête.** Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
-3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, validation, puis code.
+3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, rédaction d'une partie d'explication pour un étudiant, validation, puis code.
 4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅ ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution.
 5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas. S'il juge qu'au moins 90 % de ce qu'il fallait faire est juste, il peut compléter et mettre au propre la note, puis cocher la case.
 6. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
@@ -135,7 +135,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 ```
 numbench/
 ├── CLAUDE.md, PLAN.md, README.md, CHANGELOG.md, pyproject.toml, mkdocs.yml
-├── .pre-commit-config.yaml      # ruff + tests rapides avant chaque commit (git)
+├── .githooks/pre-commit         # ruff + tests rapides avant chaque commit (git config core.hooksPath .githooks)
 ├── .github/workflows/ci.yml     # ruff + pytest complet + déploiement du site
 ├── .claude/
 │   ├── settings.json            # hooks (versionné)
@@ -196,17 +196,17 @@ numbench/
   - [ ] MkDocs Material + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
   - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
   - ✅ le site est en ligne avec une page de test contenant une équation
-- [ ] **0.7 Filet de non-régression** 🤖 (½ j)
-  - [ ] marqueur pytest `slow` ; convention `tests/test_X_Y_<nom>.py`
-  - [ ] utilitaire `check_reference("X.Y", valeurs, rtol=1e-6)` qui compare à `tests/reference/X.Y.json` (tolérances du §2, règle 7.2 : rtol plus large pour les solveurs itératifs et le SciML, tolérance absolue pour les nombres d'itérations) ; option `pytest --update-reference` (utilisée seulement avec mon accord)
-  - [ ] `pre-commit` (git) : ruff + `pytest -m "not slow"` avant chaque commit — protège aussi mes propres commits ✍️
+- [x] **0.7 Filet de non-régression** 🤖 (½ j)
+  - [x] marqueur pytest `slow` ; convention `tests/test_X_Y_<nom>.py`
+  - [x] utilitaire `check_reference("X.Y", valeurs, rtol=1e-6)` qui compare à `tests/reference/X.Y.json` (tolérances du §2, règle 7.2 : rtol plus large pour les solveurs itératifs et le SciML, tolérance absolue pour les nombres d'itérations) ; option `pytest --update-reference` (utilisée seulement avec mon accord)
+  - [x] hook git pre-commit (`.githooks/pre-commit`, activé par `git config core.hooksPath .githooks`) : ruff + `pytest -m "not slow"` avant chaque commit — protège aussi mes propres commits ✍️
   - ✅ **sabotage volontaire** : modifier un coefficient du `DummySolver` fait échouer la suite (test de référence rouge), le remettre la fait repasser
 - [ ] **0.8 Outillage Claude Code : skills et hooks** 🤖 (½ j)
   - [ ] skill `/etape [X.Y]` : lit PLAN.md, trouve la case (dans l'ordre d'exécution), identifie son type (🧠/✍️/🤖) et applique le protocole du §2 jusqu'à la définition de « fait » (tests, référence, suite complète, coche, commit). **Première étape** : vérifier que chaque critère ✅ est atteignable (garde-fou du §2, règle 2) et s'arrêter sinon
   - [ ] skill `/relecture <fichier>` : relit un fichier ✍️ — bugs, cas limites, vectorisation, cohérence avec la dérivation de `notes/` — avec des indices, jamais de réécriture
   - [ ] skill `/publication` : squelette vide, rempli en 1.5
   - [ ] hook PostToolUse (Edit|Write sur `*.py`) : `ruff format` + `ruff check --fix` sur le fichier modifié
-  - [ ] hook PreToolUse (Edit|Write) : **demande ma confirmation** avant toute modification d'un fichier listé dans `.claude/mes-fichiers.txt` (✍️), d'un test déjà commité, ou d'une référence de `tests/reference/`
+  - [ ] hook PreToolUse (Edit|Write, et Bash) : **demande ma confirmation** avant toute modification d'un fichier listé dans `.claude/mes-fichiers.txt` (✍️), d'un test déjà commité, ou d'une référence de `tests/reference/` — y compris par une commande Bash contenant `--update-reference`
   - [ ] hook Stop : si des `.py` ont changé, lance `pytest -m "not slow"` ; si c'est rouge, Claude ne peut pas terminer son tour et doit corriger (avec garde anti-boucle)
   - [ ] `.claude/settings.json` et `.claude/skills/` versionnés (ils montrent sur GitHub comment le travail avec l'IA est encadré) ; `settings.local.json` ignoré
   - ✅ `/etape` apparaît dans Claude Code ; une tentative d'édition d'un fichier ✍️ déclenche une demande de confirmation ; un test volontairement rouge empêche Claude de finir son tour

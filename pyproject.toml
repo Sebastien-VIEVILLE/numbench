@@ -26,7 +26,11 @@ include = ["numbench*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra"
+# pytester: end-to-end tests of the --update-reference option (step 0.7)
+addopts = "-ra --strict-markers -p pytester"
+markers = [
+    "slow: long tests (convergence studies, SciML); skipped by `pytest -m \"not slow\"`",
+]
 
 [tool.ruff]
 line-length = 100

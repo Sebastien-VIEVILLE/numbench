@@ -22,9 +22,23 @@ pip install -e ".[dev,sciml]"      # + PyTorch for the SciML part
 ## Test
 
 ```bash
-pytest            # full suite
+pytest                  # full suite (convergence studies and SciML included)
+pytest -m "not slow"    # fast tests only (< 1 min)
 ruff check . && ruff format --check .
 ```
+
+## Development
+
+- **Pre-commit hook.** Enable it once per clone: `git config core.hooksPath .githooks`.
+  Before every commit, [.githooks/pre-commit](.githooks/pre-commit) runs ruff and the fast
+  tests with the project's `.venv`.
+- **Reference results.** Each validated step freezes its numbers in
+  `tests/reference/X.Y.json`; tests compare to them with the `check_reference` fixture
+  (tolerances in [numbench/testing.py](numbench/testing.py)), so a silent change of result
+  fails the suite. `pytest --update-reference` rewrites the differing references: use it
+  only for an intended change, then review `git diff tests/reference`.
+- **Test files** are named `tests/test_X_Y_<name>.py`, after the step X.Y of
+  [PLAN.md](PLAN.md); long tests are marked `@pytest.mark.slow`.
 
 ## License
 

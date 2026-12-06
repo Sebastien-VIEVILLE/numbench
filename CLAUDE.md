@@ -18,4 +18,6 @@
 - Python n'est pas dans le PATH : utiliser l'environnement virtuel du projet, `.venv\Scripts\python.exe` (créé à partir d'Anaconda, Python 3.12).
 - Installation : `.venv\Scripts\python -m pip install -e ".[dev]"` (ajouter `sciml` pour PyTorch).
 - Tests : `.venv\Scripts\python -m pytest` ; lint : `.venv\Scripts\python -m ruff check .` et `.venv\Scripts\python -m ruff format --check .`
-- Tests nommés `tests/test_X_Y_<nom>.py` (X.Y = numéro de case de PLAN.md).
+- Tests nommés `tests/test_X_Y_<nom>.py` (X.Y = numéro de case de PLAN.md). Tests longs marqués `@pytest.mark.slow` ; tests rapides : `.venv\Scripts\python -m pytest -m "not slow"`.
+- Références : fixture `check_reference("X.Y", valeurs)` (tests/conftest.py, logique dans numbench/testing.py). `pytest --update-reference` réécrit tests/reference/ : uniquement avec mon accord explicite, puis relire `git diff tests/reference`.
+- Hook git pre-commit versionné (`.githooks/pre-commit` : ruff + `pytest -m "not slow"`), à activer une fois par clone : `git config core.hooksPath .githooks`. Ne jamais le contourner (`--no-verify`).
