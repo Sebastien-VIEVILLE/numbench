@@ -104,10 +104,12 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
       - SciML : tolérance large, adaptée à la case ;
       - jamais de temps CPU, de nombre de threads ou de valeur dépendante de la machine dans une référence (les temps vont dans `results/`, pas dans `tests/reference/`) ;
    3. la **suite complète** est verte (`pytest`, tests lents compris), pas seulement les tests de la case ;
-   4. case cochée, commit `X.Y : <résumé>`.
+   4. case cochée, puis **pause avant le commit** : je lance les tests et relis le code ; commit `X.Y : <résumé>` (et push) seulement à mon signal.
 
    Ensuite, ces tests et références sont **figés** : les modifier exige mon accord explicite (le hook de garde le demande). Si une case future casse un test figé, on corrige le code, pas le test.
 8. **Deux vitesses de tests** : `pytest -m "not slow"` (< 1 min, lancé automatiquement par les hooks et avant chaque commit) ; `pytest` complet (études de convergence, SciML) avant de cocher une case et dans la CI à chaque push.
+9. **Essaie toi-même** : chaque case se termine par une section courte, 2 ou 3 commandes à taper, avec ce que je dois voir.
+
 ### Bloc à copier dans `CLAUDE.md`
 
 ```markdown
@@ -126,6 +128,8 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
 - Les cases 🧠 et ✍️ sont cochées par moi ou par Claude uniquement si Claude valide que au moins 90% de ce qu'il fallait faire est juste ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
+- Fin de chaque case : une section « Essaie toi-même » (2 ou 3 commandes à taper, avec ce que je dois voir).
+- Pause avant chaque commit (et push) : je lance les tests et relis le code ; Claude ne commite qu'à mon signal.
 ```
 
 ---
