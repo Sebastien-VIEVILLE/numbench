@@ -205,14 +205,14 @@ numbench/
   - [x] utilitaire `check_reference("X.Y", valeurs, rtol=1e-6)` qui compare à `tests/reference/X.Y.json` (tolérances du §2, règle 7.2 : rtol plus large pour les solveurs itératifs et le SciML, tolérance absolue pour les nombres d'itérations) ; option `pytest --update-reference` (utilisée seulement avec mon accord)
   - [x] hook git pre-commit (`.githooks/pre-commit`, activé par `git config core.hooksPath .githooks`) : ruff + `pytest -m "not slow"` avant chaque commit — protège aussi mes propres commits ✍️
   - ✅ **sabotage volontaire** : modifier un coefficient du `DummySolver` fait échouer la suite (test de référence rouge), le remettre la fait repasser
-- [ ] **0.8 Outillage Claude Code : skills et hooks** 🤖 (½ j)
-  - [ ] skill `/etape [X.Y]` : lit PLAN.md, trouve la case (dans l'ordre d'exécution), identifie son type (🧠/✍️/🤖) et applique le protocole du §2 jusqu'à la définition de « fait » (tests, référence, suite complète, coche, commit). **Première étape** : vérifier que chaque critère ✅ est atteignable (garde-fou du §2, règle 2) et s'arrêter sinon
-  - [ ] skill `/relecture <fichier>` : relit un fichier ✍️ — bugs, cas limites, vectorisation, cohérence avec la dérivation de `notes/` — avec des indices, jamais de réécriture
-  - [ ] skill `/publication` : squelette vide, rempli en 1.5
-  - [ ] hook PostToolUse (Edit|Write sur `*.py`) : `ruff format` + `ruff check --fix` sur le fichier modifié
-  - [ ] hook PreToolUse (Edit|Write, et Bash) : **demande ma confirmation** avant toute modification d'un fichier listé dans `.claude/mes-fichiers.txt` (✍️), d'un test déjà commité, ou d'une référence de `tests/reference/` — y compris par une commande Bash contenant `--update-reference`
-  - [ ] hook Stop : si des `.py` ont changé, lance `pytest -m "not slow"` ; si c'est rouge, Claude ne peut pas terminer son tour et doit corriger (avec garde anti-boucle)
-  - [ ] `.claude/settings.json` et `.claude/skills/` versionnés (ils montrent sur GitHub comment le travail avec l'IA est encadré) ; `settings.local.json` ignoré
+- [x] **0.8 Outillage Claude Code : skills et hooks** 🤖 (½ j)
+  - [x] skill `/etape [X.Y]` : lit PLAN.md, trouve la case (dans l'ordre d'exécution), identifie son type (🧠/✍️/🤖) et applique le protocole du §2 jusqu'à la définition de « fait » (tests, référence, suite complète, coche, commit). **Première étape** : vérifier que chaque critère ✅ est atteignable (garde-fou du §2, règle 2) et s'arrêter sinon
+  - [x] skill `/relecture <fichier>` : relit un fichier ✍️ — bugs, cas limites, vectorisation, cohérence avec la dérivation de `notes/` — avec des indices, jamais de réécriture
+  - [x] skill `/publication` : squelette vide, rempli en 1.5
+  - [x] hook PostToolUse (Edit|Write sur `*.py`) : `ruff format` + `ruff check --fix` sur le fichier modifié
+  - [x] hook PreToolUse (Edit|Write, et Bash) : **demande ma confirmation** avant toute modification d'un fichier listé dans `.claude/mes-fichiers.txt` (✍️), d'un test déjà commité, ou d'une référence de `tests/reference/` — y compris par une commande Bash contenant `--update-reference`
+  - [x] hook Stop : si des `.py` (ou `pyproject.toml`, `tests/reference/`) ont changé, lance `pytest -m "not slow"` sur les tests déjà commités (figés) ; si c'est rouge, Claude ne peut pas terminer son tour et doit corriger (garde anti-boucle : 3 tentatives). Les nouveaux tests d'une case en cours ne sont pas lancés (rouges exprès en ✍️) ; si un fichier ✍️ est en cours d'écriture, le hook prévient seulement
+  - [x] `.claude/settings.json` et `.claude/skills/` versionnés (ils montrent sur GitHub comment le travail avec l'IA est encadré) ; `settings.local.json` ignoré
   - ✅ `/etape` apparaît dans Claude Code ; une tentative d'édition d'un fichier ✍️ déclenche une demande de confirmation ; un test volontairement rouge empêche Claude de finir son tour
 
 ## Phase 1 — Différences finies 1D (5 j)

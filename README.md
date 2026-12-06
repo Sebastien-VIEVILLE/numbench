@@ -37,6 +37,11 @@ ruff check . && ruff format --check .
   (tolerances in [numbench/testing.py](numbench/testing.py)), so a silent change of result
   fails the suite. `pytest --update-reference` rewrites the differing references: use it
   only for an intended change, then review `git diff tests/reference`.
+- **Claude Code tooling.** [.claude/](.claude/) holds the skills `/etape`, `/relecture`
+  and `/publication`, and hooks that ask for confirmation before Claude edits a file the
+  author writes by hand ([.claude/mes-fichiers.txt](.claude/mes-fichiers.txt)), a committed
+  test or a reference, run ruff after each edit, and keep Claude working until the frozen
+  tests are green.
 - **Test files** are named `tests/test_X_Y_<name>.py`, after the step X.Y of
   [PLAN.md](PLAN.md); long tests are marked `@pytest.mark.slow`.
 

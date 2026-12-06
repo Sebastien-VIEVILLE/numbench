@@ -1,0 +1,13 @@
+# Fichiers ✍️ : écrits par l'utilisateur, jamais par Claude (PLAN.md, §2 règle 4).
+# Le hook .claude/hooks/guard.py demande une confirmation avant que Claude les modifie,
+# et le hook Stop ne force pas Claude à corriger un test rouge pendant qu'ils sont en cours.
+# Un chemin par ligne, relatif à la racine du dépôt ; « # » commence un commentaire.
+# /etape ajoute ici le fichier d'implémentation au démarrage de chaque case ✍️.
+
+numbench/fd/poisson1d.py        # 1.1 Poisson 1D
+numbench/fd/advdiff1d.py        # 1.4 instationnaire 1D
+numbench/fv/advection1d.py      # 2.1 advection VF
+numbench/linalg/cg.py           # 3.2 gradient conjugué
+numbench/fem/p1_1d.py           # 4.1 EF P1 1D (et SUPG en 4.2)
+numbench/spectral/fourier.py    # 5.1 Fourier
+numbench/sciml/pinn.py          # 6.1 PINN

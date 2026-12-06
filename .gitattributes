@@ -2,6 +2,7 @@
 * text=auto
 # Shell scripts must keep LF endings, even in a Windows checkout (sh fails on CRLF).
 .githooks/* text eol=lf
+*.sh text eol=lf
 *.png binary
 *.gif binary
 *.mp4 binary
