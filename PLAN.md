@@ -170,7 +170,9 @@ numbench/
 
 ## Phase 0 — Infrastructure, tests, outillage Claude Code (4 j)
 
-**Ordre d'exécution :** 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → phase 1. Les cases 0.5 et 0.6 ne servent qu'à la publication v0.1 : elles se font juste avant 1.5.
+**Ordre d'exécution :** 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → **4.1 → 4.2 → 4.3 → 4.4** → phase 1. Les cases 0.5 et 0.6 ne servent qu'à la publication v0.1 : elles se font juste avant 1.5.
+
+**Cases 4.1 à 4.4 avancées** (révision d'un contrôle d'éléments finis). Une sous-case marquée « après X.Y » dépend d'une case pas encore faite : elle se fait juste après X.Y, et la case parente est cochée sans elle (la sous-case reste ouverte jusque-là).
 
 - [x] **0.1 Squelette du dépôt** 🤖 (½ j)
   - [x] Dépôt **hors de OneDrive** (la synchro gêne git et les environnements virtuels), ex. `C:\dev\numbench` ; y déplacer PLAN.md
@@ -223,7 +225,7 @@ numbench/
   - ✅ ordre 2 en L² et L∞
   - [ ] 🔒 non-régression
 - [ ] **1.2 Advection-diffusion stationnaire : centré vs upwind** (1 j)
-  - [ ] 🧠 solution exacte de $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, **écrite avec $e^{a(x-1)/\nu}$** (sinon $e^{a/\nu}$ déborde pour Pe ≳ 700) ; oscillations du centré si Pe_h > 1 (suite récurrente) ; upwind = centré + diffusion numérique $|a|h/2$
+  - [ ] 🧠 solution exacte de $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, **écrite avec $e^{a(x-1)/\nu}$** (sinon $e^{a/\nu}$ déborde pour Pe ≳ 700 ; déjà dérivée dans la note 4.2 : la reprendre) ; oscillations du centré si Pe_h > 1 (suite récurrente) ; upwind = centré + diffusion numérique $|a|h/2$
   - [ ] ✍️ les deux schémas
   - [ ] 🤖 script : solutions pour Pe_h ∈ {0.5, 1, 5, 50}
   - ✅ centré d'ordre 2 et upwind d'ordre 1 (régime lisse) ; upwind monotone pour tout Pe_h
@@ -297,15 +299,17 @@ numbench/
 
 ## Phase 4 — Éléments finis (8 j)
 
+Les cases 4.1 à 4.4 passent avant la phase 1 (voir l'ordre d'exécution en tête de la phase 0).
+
 - [ ] **4.1 P1 en 1D** (1½ j)
-  - [ ] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 : que remarques-tu ?
+  - [ ] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 (pas encore codé : écrire le schéma centré sur papier) : que remarques-tu ?
   - [ ] ✍️ `fem/p1_1d.py` : boucle sur les éléments, quadrature de Gauss pour f, Dirichlet par élimination
   - ✅ ordre 2 en L², 1 en semi-norme H¹ (erreurs par quadrature, pas aux nœuds)
   - [ ] 🔒 non-régression
 - [ ] **4.2 SUPG en 1D** (1 j)
-  - [ ] 🧠 pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
+  - [ ] 🧠 solution exacte de la couche limite $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, écrite avec $e^{a(x-1)/\nu}$ (dérivée ici puisque 4.2 passe avant 1.2) ; pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
   - [ ] ✍️ ajout du terme SUPG
-  - [ ] 🤖 figure « couche limite » : DF centré, DF upwind, VF MUSCL (3.4), EF Galerkin, EF SUPG, Pe de 1 à 10⁴ (complétée en 5.2 et 6.1, reprise dans le cas C)
+  - [ ] 🤖 figure « couche limite » **(après 3.4)** : DF centré, DF upwind, VF MUSCL (3.4), EF Galerkin, EF SUPG, Pe de 1 à 10⁴ (complétée en 5.2 et 6.1, reprise dans le cas C)
   - ✅ erreur nodale < 1e−10 sur la couche limite pour Pe_h de 0.1 à 100
   - [ ] 🔒 non-régression
 - [ ] **4.3 Maillages 2D** 🤖 (½ j)
@@ -315,7 +319,8 @@ numbench/
 - [ ] **4.4 P1 2D : Poisson** (1½ j)
   - [ ] 🧠 triangle de référence, jacobien, gradients des fonctions de base, matrice de rigidité élémentaire, entièrement à la main
   - [ ] ✍️ « matrice élémentaire d'un triangle », en boucle lisible
-  - [ ] 🤖 assemblage vectorisé (tous les éléments en un bloc NumPy puis `coo_matrix`), écrit pour des simplexes en dimension d ; Dirichlet et Neumann ; résolution directe et par mon CG
+  - [ ] 🤖 assemblage vectorisé (tous les éléments en un bloc NumPy puis `coo_matrix`), écrit pour des simplexes en dimension d ; Dirichlet et Neumann ; résolution directe
+  - [ ] 🤖 résolution par mon CG **(après 3.2)**
   - ✅ assemblage vectorisé identique à ma version en boucle ; ordre 2 en L², 1 en H¹ sur le carré **et** le carré troué
   - [ ] 🔒 non-régression
 - [ ] **4.5 Advection-diffusion : Galerkin vs SUPG (2D et 1D périodique)** 🤖 (2 j)

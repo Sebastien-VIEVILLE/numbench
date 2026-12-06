@@ -14,7 +14,7 @@ Une seule case par invocation : ne pas enchaîner sur la suivante.
 ## 1. Trouver la case
 
 - Lis PLAN.md : le §2 « Règles de travail avec Claude Code » et la phase de la case.
-- Sans argument : prends la première case non cochée dans l'**ordre d'exécution**. En phase 0 : 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8, puis la phase 1. Une case marquée « à faire avant X.Y » se fait juste avant X.Y (0.5 et 0.6 juste avant 1.5).
+- Sans argument : prends la première case non cochée dans l'**ordre d'exécution**. L'ordre qui fait foi est celui écrit dans PLAN.md (paragraphe « Ordre d'exécution » en tête de la phase 0) ; actuellement : 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → 4.1 → 4.2 → 4.3 → 4.4, puis la phase 1. Une case marquée « à faire avant X.Y » se fait juste avant X.Y (0.5 et 0.6 juste avant 1.5). Une sous-case marquée « après X.Y » se fait juste après X.Y ; la case parente est cochée sans elle.
 - Annonce la case, son ou ses types (🧠, ✍️, 🤖 : traiter les sous-cases dans l'ordre où elles apparaissent) et ses critères ✅.
 
 ## 2. Garde-fou, toujours en premier
