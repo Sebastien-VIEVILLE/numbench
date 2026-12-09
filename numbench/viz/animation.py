@@ -34,6 +34,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING, Any
 
+import imageio_ffmpeg
+import matplotlib as mpl
 import numpy as np
 from matplotlib.animation import FFMpegWriter, HTMLWriter, PillowWriter, writers
 from matplotlib.colors import Normalize, is_color_like, to_hex
@@ -59,9 +61,24 @@ _HEADER = 0.9  # inches for the title and the legend
 _LEGEND_ENTRY = 1.5  # inches per legend entry: one row as long as the figure is wide enough
 
 
+def ffmpeg_executable() -> str | None:
+    """Path of the ffmpeg program used for MP4, or ``None`` if there is none.
+
+    The one matplotlib finds (``rcParams["animation.ffmpeg_path"]``, ``ffmpeg`` on the
+    PATH by default); otherwise the binary shipped by the ``imageio-ffmpeg`` package, a
+    dependency of numbench, so that MP4 export works without installing ffmpeg.
+    """
+    if writers.is_available("ffmpeg"):
+        return mpl.rcParams["animation.ffmpeg_path"]
+    try:
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except RuntimeError:  # no binary for this platform
+        return None
+
+
 def ffmpeg_available() -> bool:
-    """True if the ffmpeg program is found (``rcParams["animation.ffmpeg_path"]``)."""
-    return writers.is_available("ffmpeg")
+    """True if MP4 export can run: an ffmpeg program is found (:func:`ffmpeg_executable`)."""
+    return ffmpeg_executable() is not None
 
 
 @dataclass(eq=False)
@@ -113,22 +130,24 @@ class AnimatedFigure:
         _check_positive(fps, "fps")
         _check_positive(dpi, "dpi")
         suffix = path.suffix.lower()
+        rc: dict[str, str] = {}
         if suffix == ".gif":
             writer: AbstractMovieWriter = PillowWriter(fps=fps)
         elif suffix == ".mp4":
             if not ffmpeg_available():
                 raise RuntimeError(
-                    "saving an MP4 needs the ffmpeg program, which was not found: install it "
-                    "(`conda install -c conda-forge ffmpeg` or `winget install ffmpeg`) "
-                    "or save a .gif"
+                    "saving an MP4 needs the ffmpeg program, which was not found: reinstall "
+                    "numbench (`pip install -e .`, which brings imageio-ffmpeg) or save a .gif"
                 )
+            rc["animation.ffmpeg_path"] = ffmpeg_executable()
             writer = FFMpegWriter(fps=fps)
         else:
             raise ValueError(
                 f"unsupported file type {suffix or '(no extension)'!r}: use .gif or .mp4"
             )
         path.parent.mkdir(parents=True, exist_ok=True)
-        self._write(writer, path, dpi)
+        with mpl.rc_context(rc):  # the ffmpeg path, for this save only
+            self._write(writer, path, dpi)
         return path
 
     def to_jshtml(self, *, fps: float = 20, dpi: float = 100) -> str:

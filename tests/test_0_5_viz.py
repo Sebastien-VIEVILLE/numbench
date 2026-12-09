@@ -486,8 +486,9 @@ def test_save_mp4_without_ffmpeg_raises_a_clear_error(tmp_path, series, monkeypa
     assert not (tmp_path / "a.mp4").exists()
 
 
-@pytest.mark.skipif(not ffmpeg_available(), reason="ffmpeg is not installed")
 def test_save_writes_an_mp4_with_ffmpeg(tmp_path, series):
+    """Never skipped: ffmpeg comes with the imageio-ffmpeg dependency, so it must be found."""
+    assert ffmpeg_available(), "no ffmpeg program: reinstall with `pip install -e .`"
     path = animate_1d(series, TIMES).save(tmp_path / "wave.mp4", dpi=40)
     assert path.read_bytes()[4:8] == b"ftyp"
 

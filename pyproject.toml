@@ -16,6 +16,7 @@ dependencies = [
     "sympy>=1.12",
     "matplotlib>=3.8",
     "pillow>=9",  # GIF export (numbench.viz)
+    "imageio-ffmpeg>=0.5",  # MP4 export (numbench.viz): ships an ffmpeg binary
 ]
 
 [project.optional-dependencies]
