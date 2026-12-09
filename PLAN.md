@@ -32,16 +32,16 @@
 
 | Jalon | Jours cumulés |
 |---|---|
-| Phase 0 (sauf 0.5 et 0.6) | 3 |
-| v0.1 (avec 0.5 et 0.6) | 9 |
-| v0.2 | 14 |
-| v0.3 | 19½ |
+| Phase 0 et 4.1 (avancée) | 5½ |
+| v0.1 | 10½ |
+| v0.2 | 15½ |
+| v0.3 | 21 |
 | v0.4 | 27½ |
 | v0.5 | 30 |
 | v0.6 | 36 |
 | v1.0 | 40 |
 
-**Règle de coupe** : si j'ai dépassé 22½ jours de travail effectifs à la fin de la phase 3, couper dans cet ordre : multigrille 2D en 3.3 (garder le 1D et CG+ILU) → DF en marches d'escalier (cas D, 7.1) → 5.2 (Tchebychev) → 6.2 (PINN inverse). Ce qui est coupé passe en bonus ; si c'est une méthode de la matrice de 7.1, sa case devient ⏸. On ne coupe jamais : les tests 🔒, la phase 4, le FNO, les publications (tag + README + site).
+**Règle de coupe** : si j'ai dépassé 24 jours de travail effectifs à la fin de la phase 3 (3 jours de marge, 4.1 comprise), couper dans cet ordre : multigrille 2D en 3.3 (garder le 1D et CG+ILU) → DF en marches d'escalier (cas D, 7.1) → 5.2 (Tchebychev) → 6.2 (PINN inverse). Ce qui est coupé passe en bonus ; si c'est une méthode de la matrice de 7.1, sa case devient ⏸. On ne coupe jamais : les tests 🔒, la phase 4, le FNO, les publications (tag + README + site).
 
 ### Compétences visées
 
@@ -93,7 +93,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 1. **Une case = une session.** Commande `/etape` (ou `/etape 2.3`) : Claude lit PLAN.md, prend la première case non cochée **dans l'ordre d'exécution** (une case marquée « à faire avant X.Y » attend X.Y) et applique le protocole ci-dessous.
 2. **Garde-fou : critère irréaliste = on s'arrête.** Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, rédaction d'une partie d'explication pour un étudiant, validation, puis code.
-4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅, en couvrant la majorité des cas testables (cas limites, interface, entrées invalides) ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution. Dès que tous les tests de la case passent, la sous-case ✍️ est validée et Claude prend la suite : docstrings (anglais, schéma LaTeX) et noms français traduits en anglais, **sans rien changer d'autre au code**, puis la fin de la case (🔒 avec mon accord pour la référence, cases cochées, « Essaie toi-même », pause avant commit).
+4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅, en couvrant la majorité des cas testables (cas limites, interface, entrées invalides) ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution. Dès que tous les tests de la case passent, la sous-case ✍️ est validée et Claude prend la suite : docstrings (anglais, schéma LaTeX) et noms français traduits en anglais, **sans rien changer d'autre au code**, puis la fin de la case (🔒 avec mon accord pour la référence, cases cochées, « Essaie toi-même », pause avant commit). Pour m'aider à avancer, Claude fournit au début de chaque case ✍️ un **script d'exploration** `scripts/explore_X_Y.py` (un problème construit comme dans les tests : où lire chaque donnée, avec son type et sa forme, sans rien de l'implémentation) et, en tête du fichier de tests, des **tests intermédiaires** `test_stepN_<nom>` sur les petites fonctions, dans l'ordre où les écrire (`pytest … -k step1`, puis `step2`…).
 5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas. S'il juge qu'au moins 90 % de ce qu'il fallait faire est juste, il peut compléter et mettre au propre la note, puis cocher la case.
 6. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
 7. **Définition de « fait » (🔒), pour toute case de code :**
@@ -125,6 +125,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Références (tests/reference/) : rtol 1e−6 par défaut (calculs directs ; CI Linux et poste Windows ont des BLAS différents) ; solveur itératif : rtol = max(1e−6, 100 × tolérance d'arrêt), nombres d'itérations à ±1 ; SciML : tolérance large. Jamais de temps CPU, de nombre de threads ni de valeur dépendante de la machine dans une référence (les temps vont dans results/).
 - Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 - Une case n'est cochée que si la suite complète `pytest` est verte.
+- Au début de chaque case ✍️, Claude fournit aussi un script d'exploration de l'interface (`scripts/explore_X_Y.py` : un problème construit comme dans les tests, où lire chaque donnée, types et formes, aucune partie de l'implémentation) et, en tête du fichier de tests, des tests intermédiaires `test_stepN_<nom>` sur les petites fonctions, dans l'ordre où les écrire (`pytest tests/test_X_Y_<nom>.py -k step1`, puis `step2`…).
 - Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX (fichiers ✍️ : écrites par Claude une fois les tests verts).
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
 - Une sous-case 🧠 est cochée par moi ou par Claude uniquement si Claude valide qu'au moins 90 % de ce qu'il fallait faire est juste ; une sous-case ✍️ est validée dès que tous les tests de la case passent ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
@@ -170,9 +171,9 @@ numbench/
 
 ## Phase 0 — Infrastructure, tests, outillage Claude Code (4 j)
 
-**Ordre d'exécution :** 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → **4.1 → 4.2 → 4.3 → 4.4** → phase 1. Les cases 0.5 et 0.6 ne servent qu'à la publication v0.1 : elles se font juste avant 1.5.
+**Ordre d'exécution :** 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → 4.1 → **0.5 → 0.6** → puis l'ordre du plan : phase 1 (1.1 → … → 1.5), phase 2, phase 3, phase 4 à partir de 4.2, etc. Les cases 0.5 et 0.6 passent avant 1.1 : la visualisation sert dès la phase 1 (voir ses solutions, les oscillations de 1.2) et le site affiche les notes au fur et à mesure.
 
-**Cases 4.1 à 4.4 avancées** (révision d'un contrôle d'éléments finis). Une sous-case marquée « après X.Y » dépend d'une case pas encore faite : elle se fait juste après X.Y, et la case parente est cochée sans elle (la sous-case reste ouverte jusque-là).
+**Case 4.1 avancée** (révision d'un contrôle d'éléments finis, passé) ; les autres cases suivent l'ordre du plan. Une sous-case marquée « après X.Y » dépend d'une case pas encore faite : elle se fait juste après X.Y, et la case parente est cochée sans elle (la sous-case reste ouverte jusque-là).
 
 - [x] **0.1 Squelette du dépôt** 🤖 (½ j)
   - [x] Dépôt **hors de OneDrive** (la synchro gêne git et les environnements virtuels), ex. `C:\dev\numbench` ; y déplacer PLAN.md
@@ -195,10 +196,10 @@ numbench/
   - [x] 🤖 `core/mms.py` : SymPy → fonctions NumPy
   - ✅ le f de SymPy coïncide avec mon calcul en quelques points
   - [x] 🔒 non-régression
-- [ ] **0.5 Visualisation** 🤖 (½ j) (à faire avant 1.5)
-  - [ ] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
+- [x] **0.5 Visualisation** 🤖 (½ j) (à faire avant 1.1)
+  - [x] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte
-- [ ] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.5)
+- [ ] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.1)
   - [ ] MkDocs Material + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
   - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
   - ✅ le site est en ligne avec une page de test contenant une équation
@@ -225,7 +226,7 @@ numbench/
   - ✅ ordre 2 en L² et L∞
   - [ ] 🔒 non-régression
 - [ ] **1.2 Advection-diffusion stationnaire : centré vs upwind** (1 j)
-  - [ ] 🧠 solution exacte de $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, **écrite avec $e^{a(x-1)/\nu}$** (sinon $e^{a/\nu}$ déborde pour Pe ≳ 700 ; déjà dérivée dans la note 4.2 : la reprendre) ; oscillations du centré si Pe_h > 1 (suite récurrente) ; upwind = centré + diffusion numérique $|a|h/2$
+  - [ ] 🧠 solution exacte de $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, **écrite avec $e^{a(x-1)/\nu}$** (sinon $e^{a/\nu}$ déborde pour Pe ≳ 700 ; reprise en 4.2) ; oscillations du centré si Pe_h > 1 (suite récurrente) ; upwind = centré + diffusion numérique $|a|h/2$
   - [ ] ✍️ les deux schémas
   - [ ] 🤖 script : solutions pour Pe_h ∈ {0.5, 1, 5, 50}
   - ✅ centré d'ordre 2 et upwind d'ordre 1 (régime lisse) ; upwind monotone pour tout Pe_h
@@ -299,7 +300,7 @@ numbench/
 
 ## Phase 4 — Éléments finis (8 j)
 
-Les cases 4.1 à 4.4 passent avant la phase 1 (voir l'ordre d'exécution en tête de la phase 0).
+La case 4.1 a été faite avant la phase 1 (révision d'un contrôle) ; les suivantes reprennent l'ordre du plan (voir l'ordre d'exécution en tête de la phase 0).
 
 - [x] **4.1 P1 en 1D** (1½ j)
   - [x] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 (pas encore codé : écrire le schéma centré sur papier) : que remarques-tu ?
@@ -307,7 +308,7 @@ Les cases 4.1 à 4.4 passent avant la phase 1 (voir l'ordre d'exécution en têt
   - ✅ ordre 2 en L², 1 en semi-norme H¹ (erreurs par quadrature, pas aux nœuds)
   - [x] 🔒 non-régression
 - [ ] **4.2 SUPG en 1D** (1 j)
-  - [ ] 🧠 solution exacte de la couche limite $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, écrite avec $e^{a(x-1)/\nu}$ (dérivée ici puisque 4.2 passe avant 1.2) ; pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
+  - [ ] 🧠 solution exacte de la couche limite $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, écrite avec $e^{a(x-1)/\nu}$ (déjà dérivée en 1.2 : la reprendre) ; pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
   - [ ] ✍️ ajout du terme SUPG
   - [ ] 🤖 figure « couche limite » **(après 3.4)** : DF centré, DF upwind, VF MUSCL (3.4), EF Galerkin, EF SUPG, Pe de 1 à 10⁴ (complétée en 5.2 et 6.1, reprise dans le cas C)
   - ✅ erreur nodale < 1e−10 sur la couche limite pour Pe_h de 0.1 à 100

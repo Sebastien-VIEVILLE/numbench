@@ -15,6 +15,7 @@ dependencies = [
     "scipy>=1.11",
     "sympy>=1.12",
     "matplotlib>=3.8",
+    "pillow>=9",  # GIF export (numbench.viz)
 ]
 
 [project.optional-dependencies]
