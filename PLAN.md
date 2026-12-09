@@ -18,7 +18,7 @@
 
 ## Tableau de bord
 
-- [ ] **Phase 0** — Infrastructure, tests, outillage Claude Code (4 j)
+- [x] **Phase 0** — Infrastructure, tests, outillage Claude Code (4 j)
 - [ ] **Phase 1** — Différences finies 1D (5 j) → 🚀 v0.1
 - [ ] **Phase 2** — Volumes finis 1D et chocs (5 j) → 🚀 v0.2
 - [ ] **Phase 3** — 2D cartésien et solveurs linéaires (5½ j) → 🚀 v0.3
@@ -199,9 +199,9 @@ numbench/
 - [x] **0.5 Visualisation** 🤖 (½ j) (à faire avant 1.1)
   - [x] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte
-- [ ] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.1)
-  - [ ] Zensical (successeur de MkDocs Material, même `mkdocs.yml`) + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
-  - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
+- [x] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.1)
+  - [x] Zensical (successeur de MkDocs Material, même `mkdocs.yml`) + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
+  - [x] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
   - ✅ le site est en ligne avec une page de test contenant une équation
 - [x] **0.7 Filet de non-régression** 🤖 (½ j)
   - [x] marqueur pytest `slow` ; convention `tests/test_X_Y_<nom>.py`
