@@ -25,6 +25,7 @@ Vérifie que chaque critère ✅ est atteignable : cohérence mathématique, co�
 
 ### 🧠 Maths dans `notes/`
 - Explique clairement ce qui est attendu, section par section, sans donner les résultats.
+- Si la case introduit une méthode, sa note suit le modèle `notes/modele-methode.md` : crée le squelette `notes/X.Y.md` (titre « X.Y — <méthode> » et section « ## Dérivation » seule ; « Code », « Figure » et « Ce que j'ai appris » s'ajoutent en fin de case, §4). La dérivation va dans « Dérivation », en sous-sections `###`.
 - L'utilisateur écrit `notes/X.Y.md`. Tu relis et tu réponds par des indices, jamais par la dérivation complète.
 - Si au moins 90 % de ce qu'il fallait faire est juste : complète et mets au propre la note, coche la sous-case 🧠, et dis précisément ce que tu as ajouté.
 
@@ -54,8 +55,9 @@ Vérifie que chaque critère ✅ est atteignable : cohérence mathématique, co�
 2. Si la case produit des nombres : une référence via la fixture `check_reference("X.Y", valeurs)` (tolérances dans `numbench/testing.py`). Création initiale avec `pytest tests/test_X_Y_<nom>.py --update-reference`, couverte par l'accord sur le plan (🤖) ; pour une case ✍️, demande l'accord explicite de l'utilisateur (CLAUDE.md) ; ensuite figée.
 3. La suite complète est verte : `.venv\Scripts\python -m pytest` (tests lents compris), `ruff check .` et `ruff format --check .`.
 4. Coche les cases dans PLAN.md (🤖 : toi ; 🧠 : règle des 90 % ; ✍️ : tous les tests de la case verts).
-5. Termine par une section **« Essaie toi-même »** : 2 ou 3 commandes à taper dans le terminal de VS Code (`.venv\Scripts\python ...`) et ce que l'utilisateur doit voir.
-6. **Pause** : ne commite pas. Attends le signal de l'utilisateur, puis commit `X.Y : <résumé>`, push, et vérifie la CI.
+5. **Page de méthode** (si la case en a une, voir 🧠) : complète `notes/X.Y.md` selon le modèle. « Code » : liens GitHub vers l'implémentation et les tests, puis le passage clé relié à la section de la dérivation qu'il code. « Figure » : produite par un script de la case dans `results/X.Y/`, copiée dans `notes/figures/`, avec une légende et la commande qui la régénère. Demande ensuite à l'utilisateur ses 3 à 5 points pour « Ce que j'ai appris » : c'est lui qui les écrit ; s'ils ne sont pas prêts, la section attend. La construction du site est vérifiée par `tests/test_0_6_site.py` ; aperçu : `.venv\Scripts\python -m zensical serve`.
+6. Termine par une section **« Essaie toi-même »** : 2 ou 3 commandes à taper dans le terminal de VS Code (`.venv\Scripts\python ...`) et ce que l'utilisateur doit voir.
+7. **Pause** : ne commite pas. Attends le signal de l'utilisateur, puis commit `X.Y : <résumé>`, push, et vérifie la CI.
 
 ## Rappels
 

@@ -17,8 +17,9 @@ venv/
 htmlcov/
 .ipynb_checkpoints/
 
-# MkDocs build output
+# Notes site: build output and Zensical cache
 site/
+.cache/
 
 # Generated results (README figures are copied elsewhere when published)
 results/*

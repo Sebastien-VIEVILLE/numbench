@@ -10,12 +10,15 @@ monotonicity and geometric flexibility.
 
 > Work in progress. See [PLAN.md](PLAN.md) for the roadmap (in French).
 
+**Notes** (in French): derivations, code and figures, step by step, at
+<https://sebastien-vieville.github.io/numbench/>.
+
 ## Install
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    Linux/macOS: source .venv/bin/activate
-pip install -e ".[dev]"            # core + pytest + ruff
+pip install -e ".[dev]"            # core + pytest + ruff + notes site (Zensical)
 pip install -e ".[dev,sciml]"      # + PyTorch for the SciML part
 ```
 
@@ -45,6 +48,13 @@ ruff check . && ruff format --check .
   tests are green.
 - **Test files** are named `tests/test_X_Y_<name>.py`, after the step X.Y of
   [PLAN.md](PLAN.md); long tests are marked `@pytest.mark.slow`.
+- **Notes site.** [notes/](notes/) is the source of the site, built by
+  [Zensical](https://zensical.org) (configuration in [mkdocs.yml](mkdocs.yml); equations
+  in `$...$` and `$$...$$`, rendered by MathJax). `python -m zensical serve` previews it at
+  <http://localhost:8000> and reloads on every save; `python -m zensical build --strict`
+  fails on any warning, such as a broken link. The tests build it too
+  ([tests/test_0_6_site.py](tests/test_0_6_site.py)), and the CI deploys it to GitHub Pages
+  on every push to `main`, once the tests pass.
 
 ## License
 

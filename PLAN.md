@@ -150,7 +150,7 @@ numbench/
 │       ├── etape/SKILL.md
 │       ├── relecture/SKILL.md
 │       └── publication/SKILL.md
-├── notes/                       # mes dérivations = source du site MkDocs
+├── notes/                       # mes dérivations = source du site (Zensical)
 ├── notebooks/                   # démos Colab interactives
 ├── numbench/
 │   ├── core/       # Problem, Solver, Solution, normes, convergence, MMS
@@ -200,7 +200,7 @@ numbench/
   - [x] `viz/` : style unique des figures ; animation 1D de N méthodes côte à côte ; champ 2D animé ; export GIF (pillow) et MP4 (si ffmpeg)
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte
 - [ ] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.1)
-  - [ ] MkDocs Material + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
+  - [ ] Zensical (successeur de MkDocs Material, même `mkdocs.yml`) + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
   - [ ] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
   - ✅ le site est en ligne avec une page de test contenant une équation
 - [x] **0.7 Filet de non-régression** 🤖 (½ j)

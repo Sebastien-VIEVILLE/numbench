@@ -1,0 +1,63 @@
+# Notes site of numbench (step 0.6 of PLAN.md), built by Zensical from notes/.
+#   preview with live reload:  python -m zensical serve   (http://localhost:8000)
+#   check (fails on warnings):  python -m zensical build --strict
+# The CI deploys it to GitHub Pages on every push to main (.github/workflows/ci.yml).
+# This file also works with MkDocs + Material (`mkdocs build --strict`).
+
+site_name: numbench
+site_description: >-
+  Notes de numbench : dérivations, code et figures d'un banc d'essai des méthodes
+  numériques pour les EDP
+site_url: https://sebastien-vieville.github.io/numbench/
+repo_url: https://github.com/Sebastien-VIEVILLE/numbench
+repo_name: numbench
+edit_uri: edit/main/notes/
+docs_dir: notes
+
+# No `nav` key: the menu lists the home page, then the pages in file-name order
+# (0.3, 0.4, 1.1, ..., 4.1), each under the `#` title of its note.
+
+theme:
+  name: material
+  language: fr
+  font: false  # system fonts: no request to Google Fonts
+  features:
+    - content.action.edit
+    - content.code.copy
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-4
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-7
+        name: Passer en mode clair
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  # Math: $...$ and $$...$$ are kept verbatim, wrapped in elements of class
+  # "arithmatex" with \(...\) and \[...\] delimiters, for MathJax to typeset.
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+# Order matters: MathJax reads its configuration (window.MathJax) when it loads.
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

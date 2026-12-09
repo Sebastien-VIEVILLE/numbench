@@ -21,7 +21,11 @@ dependencies = [
 
 [project.optional-dependencies]
 sciml = ["torch>=2.2"]
-dev = ["pytest>=8", "ruff>=0.6"]
+# Notes site (step 0.6): Zensical, the successor of MkDocs Material, reads mkdocs.yml.
+# Pinned below 0.2: a 0.x release may change the configuration.
+docs = ["zensical>=0.1.6,<0.2"]
+# The site is built by the tests (tests/test_0_6_site.py), so dev includes docs.
+dev = ["pytest>=8", "ruff>=0.6", "numbench[docs]"]
 
 [tool.setuptools.packages.find]
 include = ["numbench*"]
