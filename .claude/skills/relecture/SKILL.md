@@ -19,6 +19,6 @@ Pendant cette relecture, les outils d'écriture sont retirés : tu ne modifies a
    - les cas limites : n petit, dimension d quelconque, ν = 0, entrées invalides ;
    - les écarts avec la dérivation de `notes/` ;
    - la vectorisation NumPy : boucles Python évitables, copies inutiles ;
-   - la lisibilité : noms, docstring avec le schéma en LaTeX.
+   - la lisibilité : noms clairs, découpage en fonctions. Docstrings et traduction des noms en anglais : ne pas les reprocher, Claude les fait une fois les tests verts (CLAUDE.md).
 4. Réponds par une liste numérotée, du plus grave au moins grave. Pour chaque point : `fichier:ligne`, le problème en une phrase, puis un **indice** (une question ou une piste). Jamais le code corrigé, ni diff, ni réécriture, même partielle.
 5. Termine par 2 ou 3 choses bien faites et la prochaine chose à essayer.

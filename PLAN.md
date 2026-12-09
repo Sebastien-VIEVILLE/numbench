@@ -8,7 +8,7 @@
 
 **Légende**
 - 🧠 Maths à la main dans `notes/`, **avant** tout code
-- ✍️ Code écrit **par moi** (Claude écrit les tests avant, puis relit)
+- ✍️ Code écrit **par moi** (Claude écrit les tests avant et relit ; quand ils passent tous, il écrit les docstrings, traduit les noms en anglais et finit la case)
 - 🤖 Code écrit **par Claude** (je relis)
 - ✅ Critère d'acceptation (test pytest)
 - 🔒 Non-régression : critères figés en tests permanents + référence enregistrée + suite complète verte
@@ -93,7 +93,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 1. **Une case = une session.** Commande `/etape` (ou `/etape 2.3`) : Claude lit PLAN.md, prend la première case non cochée **dans l'ordre d'exécution** (une case marquée « à faire avant X.Y » attend X.Y) et applique le protocole ci-dessous.
 2. **Garde-fou : critère irréaliste = on s'arrête.** Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 3. **Mode plan d'abord** pour toute case 🤖 : plan d'implémentation, rédaction d'une partie d'explication pour un étudiant, validation, puis code.
-4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅ ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution.
+4. **Case ✍️** : Claude écrit d'abord les tests (rouges) à partir des critères ✅, en couvrant la majorité des cas testables (cas limites, interface, entrées invalides) ; je code jusqu'au vert ; `/relecture` (bugs, style, vectorisation) **sans réécrire**. S'il me faut de l'aide : des indices, pas la solution. Dès que tous les tests de la case passent, la sous-case ✍️ est validée et Claude prend la suite : docstrings (anglais, schéma LaTeX) et noms français traduits en anglais, **sans rien changer d'autre au code**, puis la fin de la case (🔒 avec mon accord pour la référence, cases cochées, « Essaie toi-même », pause avant commit).
 5. **Case 🧠** : j'écris la dérivation dans `notes/` ; Claude la vérifie, il ne la produit pas. S'il juge qu'au moins 90 % de ce qu'il fallait faire est juste, il peut compléter et mettre au propre la note, puis cocher la case.
 6. **Prédire avant de lancer** : avant chaque étude de convergence, j'écris dans `notes/` l'ordre attendu et où ça devrait osciller, puis je compare.
 7. **Définition de « fait » (🔒), pour toute case de code :**
@@ -117,7 +117,7 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Python ≥ 3.11, NumPy, SciPy (sparse, linalg), SymPy (MMS), matplotlib, PyVista (3D), PyTorch (SciML, extra [sciml]), pytest, ruff.
 - Aucune bibliothèque EF/VF toute faite (FEniCS, scikit-fem, Firedrake, Clawpack…). gmsh (API Python) + meshio = seule aide pour la géométrie. Les solveurs linéaires de SciPy servent de référence ; CG et multigrille du projet sont codés à la main.
 - SciML : PyTorch seul. PINN et couche spectrale du FNO codés à la main (pas de DeepXDE, neuraloperator, PhysicsNeMo…). Graines fixées partout.
-- Cases ✍️ de PLAN.md : ne JAMAIS écrire l'implémentation. Écrire les tests, donner des indices, relire.
+- Cases ✍️ de PLAN.md : ne JAMAIS écrire l'implémentation. Claude écrit les tests (avant le code, en couvrant la majorité des cas testables : critères ✅, cas limites, interface, entrées invalides), donne des indices, relit. Dès que tous les tests de la case passent, la sous-case ✍️ est validée et Claude prend la suite : docstrings (anglais, schéma LaTeX) et noms français traduits en anglais, sans rien changer d'autre au code (vérifier : tests verts, résultats identiques, diff montré), puis fin de la case (référence 🔒 avec mon accord explicite, suite complète, cases cochées, « Essaie toi-même », pause avant commit).
 - Écrire le code pour une dimension d quelconque quand c'est naturel (grilles cartésiennes, éléments simplexes).
 - Interface commune dans numbench/core/. Chaque solveur calcule ses erreurs avec sa propre quadrature (Solution.error) ; Solution.evaluate sert aux figures.
 - Toute méthode a un test de convergence par solution manufacturée : ordre observé à ±0.15 de l'ordre théorique.
@@ -125,9 +125,9 @@ Paramètre clé : le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf{a
 - Références (tests/reference/) : rtol 1e−6 par défaut (calculs directs ; CI Linux et poste Windows ont des BLAS différents) ; solveur itératif : rtol = max(1e−6, 100 × tolérance d'arrêt), nombres d'itérations à ±1 ; SciML : tolérance large. Jamais de temps CPU, de nombre de threads ni de valeur dépendante de la machine dans une référence (les temps vont dans results/).
 - Avant d'écrire les tests d'une case, vérifier que chaque critère ✅ est atteignable : cohérence mathématique, coût de calcul, tolérances numériques. Si un critère semble faux ou irréaliste, s'arrêter et me le signaler avec une proposition de correction. Ne jamais ajuster discrètement le problème (paramètres, données, tolérances, choix de la solution exacte) pour faire passer un test.
 - Une case n'est cochée que si la suite complète `pytest` est verte.
-- Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX.
+- Code, docstrings et README en anglais ; notes/ en français. Docstrings avec le schéma en LaTeX (fichiers ✍️ : écrites par Claude une fois les tests verts).
 - Quand une dérivation est dans notes/, l'implémentation la suit ; signaler toute incohérence au lieu de corriger en silence.
-- Les cases 🧠 et ✍️ sont cochées par moi ou par Claude uniquement si Claude valide que au moins 90% de ce qu'il fallait faire est juste ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
+- Une sous-case 🧠 est cochée par moi ou par Claude uniquement si Claude valide qu'au moins 90 % de ce qu'il fallait faire est juste ; une sous-case ✍️ est validée dès que tous les tests de la case passent ; Claude coche les cases 🤖 une fois la définition de « fait » remplie.
 - Fin de chaque case : une section « Essaie toi-même » (2 ou 3 commandes à taper, avec ce que je dois voir).
 - Pause avant chaque commit (et push) : je lance les tests et relis le code ; Claude ne commite qu'à mon signal.
 ```
@@ -301,11 +301,11 @@ numbench/
 
 Les cases 4.1 à 4.4 passent avant la phase 1 (voir l'ordre d'exécution en tête de la phase 0).
 
-- [ ] **4.1 P1 en 1D** (1½ j)
+- [x] **4.1 P1 en 1D** (1½ j)
   - [x] 🧠 forme faible de $-\nu u'' + a u' = f$, espace $H^1_0$, fonctions chapeau, matrices élémentaires de rigidité, d'advection et de masse à la main ; comparaison avec le DF centré de 1.2 (pas encore codé : écrire le schéma centré sur papier) : que remarques-tu ?
-  - [ ] ✍️ `fem/p1_1d.py` : boucle sur les éléments, quadrature de Gauss pour f, Dirichlet par élimination
+  - [x] ✍️ `fem/p1_1d.py` : boucle sur les éléments, quadrature de Gauss pour f, Dirichlet par élimination
   - ✅ ordre 2 en L², 1 en semi-norme H¹ (erreurs par quadrature, pas aux nœuds)
-  - [ ] 🔒 non-régression
+  - [x] 🔒 non-régression
 - [ ] **4.2 SUPG en 1D** (1 j)
   - [ ] 🧠 solution exacte de la couche limite $a u' - \nu u'' = 0$, u(0)=0, u(1)=1, écrite avec $e^{a(x-1)/\nu}$ (dérivée ici puisque 4.2 passe avant 1.2) ; pourquoi Galerkin oscille si Pe_h > 1 ; formulation SUPG ; $\tau = \frac{h}{2|a|}\left(\coth \mathrm{Pe}_h - \frac{1}{\mathrm{Pe}_h}\right)$ ; montrer que SUPG P1 donne la solution nodale exacte
   - [ ] ✍️ ajout du terme SUPG

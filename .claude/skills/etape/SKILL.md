@@ -30,9 +30,15 @@ Vérifie que chaque critère ✅ est atteignable : cohérence mathématique, co�
 
 ### ✍️ Code écrit par l'utilisateur
 - Ajoute le ou les fichiers d'implémentation à `.claude/mes-fichiers.txt` (s'ils n'y sont pas).
-- Écris d'abord les tests, rouges, à partir des critères ✅, dans `tests/test_X_Y_<nom>.py`.
+- Écris d'abord les tests, rouges, à partir des critères ✅, dans `tests/test_X_Y_<nom>.py`. Ils couvrent la majorité des cas testables (critères ✅, cas limites, interface attendue, entrées invalides) : dès qu'ils passent tous, la sous-case est validée.
 - Ne JAMAIS écrire l'implémentation, même partiellement, même « pour montrer ». L'aide se fait par indices ; la relecture par `/relecture <fichier>`.
-- La case est cochée par l'utilisateur, ou par toi si au moins 90 % est juste et la suite complète verte.
+- Dès que tous les tests de la case passent (sauf celui de la référence, créée au §4) : la sous-case ✍️ est validée, coche-la, et prends la suite :
+  1. garde une copie du fichier ✍️ (dans le scratchpad) pour comparer ensuite ;
+  2. écris les docstrings en anglais avec le schéma en LaTeX, en suivant `notes/X.Y.md` ;
+  3. traduis en anglais les noms français (fonctions, variables, paramètres, messages d'erreur) ;
+  4. ne change **rien d'autre** au code : ni la logique, ni la structure, ni l'algorithme (ruff, lancé par le hook, ne fait que la mise en forme). Un défaut repéré se signale à l'utilisateur, comme en `/relecture`, sans le corriger ;
+  5. vérifie que le comportement est identique : tests verts, et mêmes nombres qu'avec la copie (valeurs nodales, erreurs) ;
+  6. montre le diff exact à l'utilisateur, puis continue avec la définition de « fait » (§4).
 
 ### 🤖 Code écrit par Claude
 - **Mode plan d'abord** : plan d'implémentation **et une partie d'explication pour un étudiant** (les notions, le pourquoi, les pièges). Attends la validation avant d'écrire du code.
@@ -41,9 +47,9 @@ Vérifie que chaque critère ✅ est atteignable : cohérence mathématique, co�
 ## 4. Définition de « fait » (règle 7 du §2)
 
 1. Chaque critère ✅ est un test permanent dans `tests/test_X_Y_<nom>.py` (tests longs marqués `@pytest.mark.slow`).
-2. Si la case produit des nombres : une référence via la fixture `check_reference("X.Y", valeurs)` (tolérances dans `numbench/testing.py`). Création initiale avec `pytest tests/test_X_Y_<nom>.py --update-reference`, couverte par l'accord sur le plan ; ensuite figée.
+2. Si la case produit des nombres : une référence via la fixture `check_reference("X.Y", valeurs)` (tolérances dans `numbench/testing.py`). Création initiale avec `pytest tests/test_X_Y_<nom>.py --update-reference`, couverte par l'accord sur le plan (🤖) ; pour une case ✍️, demande l'accord explicite de l'utilisateur (CLAUDE.md) ; ensuite figée.
 3. La suite complète est verte : `.venv\Scripts\python -m pytest` (tests lents compris), `ruff check .` et `ruff format --check .`.
-4. Coche les cases dans PLAN.md (🤖 : toi ; 🧠 et ✍️ : règle des 90 %).
+4. Coche les cases dans PLAN.md (🤖 : toi ; 🧠 : règle des 90 % ; ✍️ : tous les tests de la case verts).
 5. Termine par une section **« Essaie toi-même »** : 2 ou 3 commandes à taper dans le terminal de VS Code (`.venv\Scripts\python ...`) et ce que l'utilisateur doit voir.
 6. **Pause** : ne commite pas. Attends le signal de l'utilisateur, puis commit `X.Y : <résumé>`, push, et vérifie la CI.
 

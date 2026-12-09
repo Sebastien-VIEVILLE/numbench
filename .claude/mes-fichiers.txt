@@ -1,4 +1,5 @@
-# Fichiers ✍️ : écrits par l'utilisateur, jamais par Claude (PLAN.md, §2 règle 4).
+# Fichiers ✍️ : le code est écrit par l'utilisateur (PLAN.md, §2 règle 4). Claude n'y ajoute
+# que les docstrings et les noms anglais, une fois tous les tests de la case verts.
 # Le hook .claude/hooks/guard.py demande une confirmation avant que Claude les modifie,
 # et le hook Stop ne force pas Claude à corriger un test rouge pendant qu'ils sont en cours.
 # Un chemin par ligne, relatif à la racine du dépôt ; « # » commence un commentaire.
