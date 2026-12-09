@@ -14,7 +14,7 @@ Une seule case par invocation : ne pas enchaîner sur la suivante.
 ## 1. Trouver la case
 
 - Lis PLAN.md : le §2 « Règles de travail avec Claude Code » et la phase de la case.
-- Sans argument : prends la première case non cochée dans l'**ordre d'exécution**. L'ordre qui fait foi est celui écrit dans PLAN.md (paragraphe « Ordre d'exécution » en tête de la phase 0) ; actuellement : 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → 4.1 → 4.2 → 4.3 → 4.4, puis la phase 1. Une case marquée « à faire avant X.Y » se fait juste avant X.Y (0.5 et 0.6 juste avant 1.5). Une sous-case marquée « après X.Y » se fait juste après X.Y ; la case parente est cochée sans elle.
+- Sans argument : prends la première case non cochée dans l'**ordre d'exécution**. L'ordre qui fait foi est celui écrit dans PLAN.md (paragraphe « Ordre d'exécution » en tête de la phase 0) ; actuellement : 0.1 → 0.2 → 0.3 → 0.4 → 0.7 → 0.8 → 4.1 (avancée) → 0.5 → 0.6, puis l'ordre du plan (1.1 → … → 1.5, phase 2, phase 3, puis 4.2 → 4.3 → …). Une case marquée « à faire avant X.Y » se fait juste avant X.Y (0.5 et 0.6 juste avant 1.1). Une sous-case marquée « après X.Y » se fait juste après X.Y ; la case parente est cochée sans elle.
 - Annonce la case, son ou ses types (🧠, ✍️, 🤖 : traiter les sous-cases dans l'ordre où elles apparaissent) et ses critères ✅.
 
 ## 2. Garde-fou, toujours en premier
@@ -30,7 +30,11 @@ Vérifie que chaque critère ✅ est atteignable : cohérence mathématique, co�
 
 ### ✍️ Code écrit par l'utilisateur
 - Ajoute le ou les fichiers d'implémentation à `.claude/mes-fichiers.txt` (s'ils n'y sont pas).
-- Écris d'abord les tests, rouges, à partir des critères ✅, dans `tests/test_X_Y_<nom>.py`. Ils couvrent la majorité des cas testables (critères ✅, cas limites, interface attendue, entrées invalides) : dès qu'ils passent tous, la sous-case est validée.
+- Écris un **script d'exploration** `scripts/explore_X_Y.py` : il construit un problème typique de la case comme le font les tests, puis affiche chaque donnée dont le code aura besoin — où la lire (`problem.nu`, `problem.bc["xmin"].g`…), son type, sa forme — et montre les appels avec les bonnes formes (points `(d, n)`, `t = None` en stationnaire) ainsi que la forme attendue des résultats. Aucune partie de l'implémentation. Donne la commande pour le lancer et ce qu'il affiche.
+- Écris d'abord les tests, rouges, dans `tests/test_X_Y_<nom>.py`, à partir des critères ✅ :
+  - en tête, des **tests intermédiaires** `test_stepN_<nom>` (N = 1, 2, …), un par petite fonction, dans l'ordre où l'écrire, avec des valeurs attendues calculées à la main sur de petits cas ; la docstring du fichier donne le nom et la signature de chaque fonction. L'utilisateur avance étape par étape avec `pytest tests/test_X_Y_<nom>.py -k step1`, puis `step2`… S'il préfère découper autrement, adapte les tests intermédiaires tant qu'ils ne sont pas commités ;
+  - ensuite, les tests des critères ✅ et de l'interface.
+  L'ensemble couvre la majorité des cas testables (critères ✅, cas limites, interface attendue, entrées invalides) : dès que tous les tests passent, la sous-case est validée.
 - Ne JAMAIS écrire l'implémentation, même partiellement, même « pour montrer ». L'aide se fait par indices ; la relecture par `/relecture <fichier>`.
 - Dès que tous les tests de la case passent (sauf celui de la référence, créée au §4) : la sous-case ✍️ est validée, coche-la, et prends la suite :
   1. garde une copie du fichier ✍️ (dans le scratchpad) pour comparer ensuite ;
