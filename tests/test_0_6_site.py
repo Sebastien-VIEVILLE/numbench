@@ -267,5 +267,5 @@ def test_mathjax_config_keeps_its_backslashes():
 # --- method page template -------------------------------------------------------------
 
 
-def test_method_template_has_the_four_parts_in_order(pages):
-    assert pages["modele-methode"].h2 == ["Dérivation", "Code", "Figure", "Ce que j'ai appris"]
+def test_method_template_has_the_three_parts_in_order(pages):
+    assert pages["modele-methode"].h2 == ["Dérivation", "Code", "Figure"]

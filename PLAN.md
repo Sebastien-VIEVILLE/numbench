@@ -201,7 +201,7 @@ numbench/
   - ✅ un script produit un GIF de démonstration à partir d'une solution exacte
 - [x] **0.6 Site de notes** 🤖 (½ j) (à faire avant 1.1)
   - [x] Zensical (successeur de MkDocs Material, même `mkdocs.yml`) + MathJax sur `notes/`, déployé sur GitHub Pages par la CI
-  - [x] modèle de page par méthode : dérivation → code → figure → ce que j'ai appris
+  - [x] modèle de page par méthode : dérivation → code → figure
   - ✅ le site est en ligne avec une page de test contenant une équation
 - [x] **0.7 Filet de non-régression** 🤖 (½ j)
   - [x] marqueur pytest `slow` ; convention `tests/test_X_Y_<nom>.py`

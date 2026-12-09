@@ -1,7 +1,7 @@
 # Modèle de page par méthode
 
-Chaque méthode du banc d'essai a sa page, en quatre temps : **dérivation → code → figure →
-ce que j'ai appris**. Pour en créer une, copier ce fichier dans `notes/X.Y.md` (X.Y : le
+Chaque méthode du banc d'essai a sa page, en trois temps : **dérivation → code → figure**.
+Pour en créer une, copier ce fichier dans `notes/X.Y.md` (X.Y : le
 numéro de la case dans PLAN.md), écrire le titre « X.Y — Nom de la méthode », puis
 remplacer le texte de chaque section. La page apparaît seule dans le menu. Les exemples
 ci-dessous viennent de la case 4.1 (éléments finis P1 en 1D).
@@ -51,9 +51,3 @@ régénère la figure.
 *Erreurs L² et H¹ en échelle log-log, avec les pentes de référence 2 et 1.
 Régénérer : `python scripts/<script de la case>.py`.*
 ````
-
-## Ce que j'ai appris
-
-Trois à cinq points, écrits à la fin de la case : ce qui a surpris, ce qui a résisté,
-l'ordre prédit contre l'ordre observé, le lien avec une autre méthode. C'est la matière
-des posts.

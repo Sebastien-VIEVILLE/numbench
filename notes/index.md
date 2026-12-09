@@ -30,7 +30,7 @@ l'autre, le **nombre de Péclet de maille** $\mathrm{Pe}_h = |\mathbf a|\,h/(2\n
 Chaque note porte le numéro d'une case du
 [plan de travail](https://github.com/Sebastien-VIEVILLE/numbench/blob/main/PLAN.md). Les
 maths y sont faites à la main, avant le code. La page d'une méthode suit le
-[modèle](modele-methode.md) : dérivation, code, figure, ce que j'ai appris.
+[modèle](modele-methode.md) : dérivation, code, figure.
 
 Le code, les tests et l'historique sont sur
 [GitHub](https://github.com/Sebastien-VIEVILLE/numbench).
